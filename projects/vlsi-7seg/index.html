@@ -1,0 +1,217 @@
+<!-- Generated from tools/shell.html by tools/build.mjs. Do not edit directly. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Up/Down Counter on a 7-Segment Display (FPGA) · OpenCircuit Academy</title>
+  <meta name="description" content="An FPGA clock is far too fast to watch, so a divider produces one tick per second. Each tick moves a BCD digit up or down, and a decoder lights the right…">
+  <meta name="author" content="Mathews V Manoj">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mathewsv-manoj.github.io/opencircuit-academy/projects/vlsi-7seg/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenCircuit Academy">
+  <meta property="og:title" content="Up/Down Counter on a 7-Segment Display (FPGA) · OpenCircuit Academy">
+  <meta property="og:description" content="An FPGA clock is far too fast to watch, so a divider produces one tick per second. Each tick moves a BCD digit up or down, and a decoder lights the right…">
+  <meta property="og:url" content="https://mathewsv-manoj.github.io/opencircuit-academy/projects/vlsi-7seg/">
+  <meta property="og:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCircuit Academy: a free electronics course by Mathews V Manoj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Up/Down Counter on a 7-Segment Display (FPGA) · OpenCircuit Academy">
+  <meta name="twitter:description" content="An FPGA clock is far too fast to watch, so a divider produces one tick per second. Each tick moves a BCD digit up or down, and a decoder lights the right…">
+  <meta name="twitter:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M4 50h18l8-22 12 44 12-44 12 44 8-22h22' fill='none' stroke='%23b8561b' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="readbar" class="readbar" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="logo" href="../../"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 3 10 3-10 3 10 2-5h5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Open<b>Circuit</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../learn/" data-r="/learn">Learn</a>
+      <a href="../../projects/" data-r="/projects">Projects</a>
+      <a href="../../glossary/" data-r="/glossary">Glossary</a>
+      <a href="../../certificate/" data-r="/certificate">Certificate</a>
+    </nav>
+    <div class="search-wrap" id="search-wrap">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, projects, terms" aria-label="Search the course" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="q-res" class="q-res" role="listbox" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a id="ring" class="ring" href="../../learn/" aria-label="Course progress"><span>0%</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="map-scrim" aria-hidden="true"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">JavaScript is turned off, so the simulators, search and quizzes will not run — but every lesson, project and glossary term is still readable below and through the links on this page.</p></noscript>
+    
+<div class="proj-layout">
+  <article class="lesson">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/">Projects</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/type/vlsi/">VLSI</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Up/Down Counter on a 7-Segment Display (FPGA)</span></nav>
+    <div class="tags"><span class="plat verilog">Verilog</span><span class="cat-tag">VLSI</span></div>
+    <h1>Up/Down Counter on a 7-Segment Display (FPGA)</h1>
+    <h2>How it works</h2>
+    <p>An FPGA clock is far too fast to watch, so a divider produces one <code>tick</code> per second. Each tick moves a BCD digit up or down, and a decoder lights the right segments. It's the Verilog version of the 7490 + 7447 lab experiment.</p>
+    <div class="result-box"><span class="eyebrow">What success looks like</span><p>In simulation the digit counts up 0–9, then down after 'up' goes low; on a board it changes once per second.</p></div>
+    <h2>You'll need</h2>
+    <p class="muted small">Tick items off as you collect them.</p>
+    <ul class="parts-list"><li><label><input type="checkbox" data-part="0" ><span>EDA Playground for simulation</span></label></li><li><label><input type="checkbox" data-part="1" ><span>Optional: an FPGA board such as Basys 3 (100 MHz clock) or a low-cost Tang Nano</span></label></li></ul>
+    <h2>How to run it</h2>
+    <ol class="steps"><li>Open <b>edaplayground.com</b> and log in (free).</li><li>Paste the design into the right-hand <b>design.sv</b> pane and the testbench into the left-hand <b>testbench.sv</b> pane.</li><li>Under <i>Tools &amp; Simulators</i>, choose <b>Icarus Verilog</b>. Tick <b>Open EPWave after run</b> to see waveforms.</li><li>Click <b>Run</b> and read the PASS/FAIL messages in the log.</li><li>Offline alternative: <code>iverilog -o sim design.v tb.v &amp;&amp; vvp sim</code>, then <code>gtkwave *.vcd</code>.</li><li><b>On a Basys 3:</b> set DIV = 100_000_000. In the .xdc constraints file map <code>clk</code> to W5, <code>rst_n</code> to a push button, <code>up</code> to a slide switch, <code>seg[0]</code>…<code>seg[6]</code> to CA…CG, and <code>an[3:0]</code> to the four digit anodes.</li><li>Other boards: set DIV to your clock frequency and check whether your display is active-low (common anode) or active-high.</li></ol>
+    
+    <h2>Code</h2>
+    <h3>design.sv</h3><div class="code"><div class="code-head"><span>verilog</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c-kw">module</span> counter_7seg #(
+  parameter DIV = 100_000_000          <span class="c-com">// clock ticks per count (1 s at 100 MHz)</span>
+)(
+  <span class="c-kw">input</span>  <span class="c-kw">wire</span>       clk, rst_n,
+  <span class="c-kw">input</span>  <span class="c-kw">wire</span>       up,                <span class="c-com">// 1 = count up, 0 = count down</span>
+  <span class="c-kw">output</span> <span class="c-kw">reg</span>  [<span class="c-num">3</span>:<span class="c-num">0</span>] digit,
+  <span class="c-kw">output</span> <span class="c-kw">reg</span>  [<span class="c-num">6</span>:<span class="c-num">0</span>] seg,               <span class="c-com">// {g,f,e,d,c,b,a}, active LOW</span>
+  <span class="c-kw">output</span> <span class="c-kw">wire</span> [<span class="c-num">3</span>:<span class="c-num">0</span>] an                 <span class="c-com">// digit enables, active LOW</span>
+);
+  <span class="c-kw">reg</span> [<span class="c-num">31</span>:<span class="c-num">0</span>] div_cnt;
+  <span class="c-kw">wire</span> tick = (div_cnt == DIV - <span class="c-num">1</span>);
+
+  <span class="c-kw">assign</span> an = <span class="c-num">4</span>'b1110;                 <span class="c-com">// use the rightmost digit only</span>
+
+  <span class="c-kw">always</span> @(<span class="c-kw">posedge</span> clk or <span class="c-kw">negedge</span> rst_n) <span class="c-kw">begin</span>
+    <span class="c-kw">if</span> (!rst_n) <span class="c-kw">begin</span>
+      div_cnt &lt;= <span class="c-num">0</span>;
+      digit   &lt;= <span class="c-num">0</span>;
+    <span class="c-kw">end</span> <span class="c-kw">else</span> <span class="c-kw">begin</span>
+      div_cnt &lt;= tick ? <span class="c-num">0</span> : div_cnt + <span class="c-num">1</span>;
+      <span class="c-kw">if</span> (tick) <span class="c-kw">begin</span>
+        <span class="c-kw">if</span> (up) digit &lt;= (digit == <span class="c-num">9</span>) ? <span class="c-num">4</span><span class="c-str">'d0 : digit + 1'</span>b1;
+        <span class="c-kw">else</span>    digit &lt;= (digit == <span class="c-num">0</span>) ? <span class="c-num">4</span><span class="c-str">'d9 : digit - 1'</span>b1;
+      <span class="c-kw">end</span>
+    <span class="c-kw">end</span>
+  <span class="c-kw">end</span>
+
+  <span class="c-kw">always</span> @(*) <span class="c-kw">begin</span>
+    case (digit)           <span class="c-com">//  gfedcba</span>
+      <span class="c-num">4</span><span class="c-str">'d0: seg = 7'</span>b1000000;
+      <span class="c-num">4</span><span class="c-str">'d1: seg = 7'</span>b1111001;
+      <span class="c-num">4</span><span class="c-str">'d2: seg = 7'</span>b0100100;
+      <span class="c-num">4</span><span class="c-str">'d3: seg = 7'</span>b0110000;
+      <span class="c-num">4</span><span class="c-str">'d4: seg = 7'</span>b0011001;
+      <span class="c-num">4</span><span class="c-str">'d5: seg = 7'</span>b0010010;
+      <span class="c-num">4</span><span class="c-str">'d6: seg = 7'</span>b0000010;
+      <span class="c-num">4</span><span class="c-str">'d7: seg = 7'</span>b1111000;
+      <span class="c-num">4</span><span class="c-str">'d8: seg = 7'</span>b0000000;
+      <span class="c-num">4</span><span class="c-str">'d9: seg = 7'</span>b0010000;
+      default: seg = <span class="c-num">7</span>'b1111111;
+    endcase
+  <span class="c-kw">end</span>
+<span class="c-kw">endmodule</span></code></pre></div><h3>testbench.sv</h3><div class="code"><div class="code-head"><span>verilog</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c-kw">module</span> tb;
+  <span class="c-kw">reg</span> clk = <span class="c-num">0</span>, rst_n = <span class="c-num">0</span>, up = <span class="c-num">1</span>;
+  <span class="c-kw">wire</span> [<span class="c-num">3</span>:<span class="c-num">0</span>] digit, an;
+  <span class="c-kw">wire</span> [<span class="c-num">6</span>:<span class="c-num">0</span>] seg;
+
+  counter_7seg #(.DIV(<span class="c-num">2</span>)) dut (.clk(clk), .rst_n(rst_n), .up(up),
+                               .digit(digit), .seg(seg), .an(an));
+  <span class="c-kw">always</span> #<span class="c-num">5</span> clk = ~clk;
+
+  <span class="c-kw">initial</span> <span class="c-kw">begin</span>
+    $dumpfile(<span class="c-str">"counter.vcd"</span>);
+    $dumpvars(<span class="c-num">0</span>, tb);
+    $monitor(<span class="c-str">"t=%0t up=%b digit=%0d seg=%b"</span>, $time, up, digit, seg);
+    #<span class="c-num">12</span> rst_n = <span class="c-num">1</span>;
+    #<span class="c-num">240</span> up = <span class="c-num">0</span>;                       <span class="c-com">// count up, then down</span>
+    #<span class="c-num">240</span> $finish;
+  <span class="c-kw">end</span>
+<span class="c-kw">endmodule</span></code></pre></div>
+    <h2>Troubleshooting</h2><dl class="fixes"><div><dt>Display shows wrong segments</dt><dd>your board may be active-high — invert seg.</dd></div><div><dt>Changes too fast or slow</dt><dd>set DIV to your board's clock frequency.</dd></div><div><dt>Nothing lights on Basys 3</dt><dd>the anode output must be low for the digit you use.</dd></div></dl>
+    <div class="challenge"><span class="eyebrow">Take it further</span><p>Drive all four digits by multiplexing: switch the active anode every 1 ms and show a 4-digit count.</p></div>
+    <aside class="callout mistake"><div class="callout-title">Watch out</div><p>Double-check polarity (LEDs, electrolytic capacitors, diodes), connect all grounds together, and read the simulator log for PASS or FAIL before trusting the waveform.</p></aside>
+  </article>
+  <aside class="spec-card">
+    <h4>At a glance</h4>
+    <dl>
+      <div><dt>Category</dt><dd>VLSI</dd></div>
+      <div><dt>Platform</dt><dd>Verilog (EDA Playground or FPGA)</dd></div>
+      <div><dt>Level</dt><dd><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</dd></div>
+      <div><dt>Time</dt><dd>2–3 hours</dd></div>
+      <div><dt>Cost</dt><dd>Free (simulation) / FPGA board</dd></div>
+      <div><dt>Code</dt><dd>Verilog</dd></div>
+    </dl>
+    <div class="learn"><span class="eyebrow">You'll learn</span><ul><li>Clock division</li><li>BCD up/down counting</li><li>A 7-segment decoder and FPGA pin constraints</li></ul></div>
+    <div class="learn"><span class="eyebrow">Read first</span><ul class="read-first"><li class=""><a href="../../learn/digital2/counters/"><span class="chk"></span>Counters and shift registers</a></li><li class=""><a href="../../learn/digital2/adc-fpga/"><span class="chk"></span>ADCs, DACs and FPGAs</a></li><li class=""><a href="../../learn/vlsi/verilog/"><span class="chk"></span>Your first Verilog</a></li></ul></div>
+  </aside>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="about">
+        <p class="f-title">Made by Mathews V Manoj</p>
+        <p class="role">Electronics &amp; Communication Engineering student · Muthoot Institute of Technology and Science (KTU), Kerala</p>
+        <p class="role">Open source under the MIT licence · <a href="https://github.com/MathewsV-Manoj/opencircuit-academy">Source, issues and contributions</a></p>
+      </div>
+      <div class="contact">
+        <p class="f-title">Get in touch</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+        <ul>
+          <li><span>Email</span><a href="mailto:mathewvmanoj8@gmail.com">mathewvmanoj8@gmail.com</a><button class="copy-txt" type="button" data-copy="mathewvmanoj8@gmail.com">Copy</button></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener">in/mathews-v-manoj</a></li>
+        </ul>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <p class="f-title">Site</p>
+        <a href="../../learn/">Course</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../certificate/">Certificate</a>
+        <a href="#" id="reset">Reset my progress</a>
+      </nav>
+    </div>
+    <div class="f-bottom">OpenCircuit Academy · Free and open source · © 2026 Mathews V Manoj</div>
+  </footer>
+
+  <script src="../../assets/js/core.js"></script>
+  <script src="../../assets/js/content/01-basics.js"></script>
+  <script src="../../assets/js/content/02-components.js"></script>
+  <script src="../../assets/js/content/03-circuits.js"></script>
+  <script src="../../assets/js/content/04-semiconductors.js"></script>
+  <script src="../../assets/js/content/05-digital.js"></script>
+  <script src="../../assets/js/content/06-arduino.js"></script>
+  <script src="../../assets/js/content/07-embedded.js"></script>
+  <script src="../../assets/js/content/08-vlsi.js"></script>
+  <script src="../../assets/js/content/09-boards.js"></script>
+  <script src="../../assets/js/content/10-analog.js"></script>
+  <script src="../../assets/js/content/11-digital-systems.js"></script>
+  <script src="../../assets/js/content/12-vlsi2.js"></script>
+  <script src="../../assets/js/content/13-comm.js"></script>
+  <script src="../../assets/js/content/14-dcomm.js"></script>
+  <script src="../../assets/js/content/15-wireless.js"></script>
+  <script src="../../assets/js/content/16-power.js"></script>
+  <script src="../../assets/js/content/17-industry.js"></script>
+  <script src="../../assets/js/content/tracks.js"></script>
+  <script src="../../assets/js/content/tracks-depth.js"></script>
+  <script src="../../assets/js/content/recaps.js"></script>
+  <script src="../../assets/js/content/recaps-more.js"></script>
+  <script src="../../assets/js/content/projects.js"></script>
+  <script src="../../assets/js/content/projects-more.js"></script>
+  <script src="../../assets/js/content/project-depth.js"></script>
+  <script src="../../assets/js/content/practice.js"></script>
+  <script src="../../assets/js/widgets.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

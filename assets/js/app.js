@@ -1,11 +1,70 @@
 (function () {
   const app = document.getElementById("app");
   const PASS = 0.8; // 4 of 5 questions
-  const SITE = "https://mathewsv-manoj.github.io/open-source-electronics-try-/";
-  const SITE_SHORT = "mathewsv-manoj.github.io/open-source-electronics-try-";
+  // The site works from a project sub-path (GitHub Pages) or from the domain
+  // root (local preview), so derive the base path from this script's own URL.
+  const SCRIPT_URL = (document.currentScript && document.currentScript.src) || location.href;
+  const BASE = new URL("../../", SCRIPT_URL).pathname;
+  const SITE = location.origin + BASE;
+  const SITE_SHORT = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const HOME_TITLE = "OpenCircuit Academy | Learn Electronics by Building";
   const COURSE_NAME = "Electronics Engineering: Foundations to Industry";
   const verifyUrl = (name, date, id) => `${SITE}#/verify/${id}/${date}/${encodeURIComponent(name)}`;
   const STORE = "opencircuit-progress-v1";
+  const STATIC_BUILD = !!window.__STATIC_BUILD__;
+
+  /* ---------------- URLs and routing ---------------- */
+  // Every route has a real URL with a trailing slash (so static hosts serve the
+  // generated page and search engines can index it). Legacy "#/…" URLs are
+  // still accepted and rewritten to the clean path.
+  function hrefFor(route) {
+    const path = String(route || "")
+      .trim()
+      .replace(/^#?\/+/, "")
+      .replace(/\/+$/, "")
+      .split("/")
+      .filter(Boolean)
+      .map((s) => {
+        try { return encodeURIComponent(decodeURIComponent(s)); } catch { return encodeURIComponent(s); }
+      })
+      .join("/");
+    // During the static build each page links to its neighbours with relative
+    // paths, so the generated site works at any sub-path (or domain root).
+    if (STATIC_BUILD) return (window.__LINK_ROOT__ || "./") + (path ? path + "/" : "");
+    return BASE + (path ? path + "/" : "");
+  }
+  function parseRouteString(s) {
+    return String(s || "")
+      .replace(/^#?\/+/, "")
+      .split("/")
+      .filter(Boolean)
+      .map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
+  }
+  function pathParts() {
+    let p = location.pathname;
+    try { p = decodeURIComponent(p); } catch { /* keep raw path */ }
+    if (p.startsWith(BASE)) p = p.slice(BASE.length);
+    else p = p.replace(/^\/+/, "");
+    return p.split("/").filter(Boolean);
+  }
+  function currentParts() {
+    if (location.hash.startsWith("#/")) {
+      const parts = parseRouteString(location.hash.slice(2));
+      // Certificate verification links stay hash-based; everything else moves to a clean path.
+      if (parts[0] !== "verify") history.replaceState(null, "", hrefFor(location.hash.slice(2)));
+      return parts;
+    }
+    return pathParts();
+  }
+  function navigate(route) {
+    const href = hrefFor(route);
+    if (href !== location.pathname + location.search) history.pushState(null, "", href);
+    render();
+  }
+  // Convert in-app "#/…" links into real URLs in one pass.
+  function fixLinks(html) {
+    return String(html).replace(/href="#\/([^"]*)"/g, (m, r) => `href="${hrefFor(r)}"`);
+  }
 
   /* ---------------- Progress (per-browser) ---------------- */
   const store = {
@@ -17,7 +76,7 @@
     },
   };
   function restoreProgress(raw) {
-    const clean = { lessons: {}, quiz: {}, recaps: {}, name: "" };
+    const clean = { lessons: {}, quiz: {}, recaps: {}, parts: {}, name: "" };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
     const lessons = new Set(COURSE.flatMap((m) => m.lessons.map((l) => m.id + "/" + l.id)));
     for (const key of lessons) if (raw.lessons && raw.lessons[key] === true) clean.lessons[key] = true;
@@ -30,6 +89,15 @@
       if (best || passed) clean.quiz[m.id] = { best, passed, date: passed ? saved.date : null };
     }
     for (const key of Object.keys(RECAPS || {})) if (raw.recaps && raw.recaps[key] === true) clean.recaps[key] = true;
+    // Parts checklists from project pages (saved as { projectId: [partIndex, …] }).
+    if (raw.parts && typeof raw.parts === "object" && !Array.isArray(raw.parts)) {
+      for (const p of PROJECTS) {
+        const list = raw.parts[p.id];
+        if (!Array.isArray(list)) continue;
+        const idx = [...new Set(list.filter((i) => Number.isInteger(i) && i >= 0 && i < p.parts.length))].sort((a, b) => a - b);
+        if (idx.length) clean.parts[p.id] = idx;
+      }
+    }
     clean.name = typeof raw.name === "string" ? raw.name.trim().slice(0, 48) : "";
     return clean;
   }
@@ -78,7 +146,13 @@
   /* ---------------- Pages ---------------- */
   const des = (m) => String(COURSE.indexOf(m) + 1).padStart(2, "0");
   const labCount = new Set(COURSE.flatMap((m) => m.lessons.flatMap((l) => [...l.body.matchAll(/data-widget="(\w+)"/g)].map((x) => x[1])))).size;
-  const hours = Math.round(COURSE.reduce((n, m) => n + m.lessons.reduce((a, l) => a + l.minutes, 0), 0) / 60);
+  // Honest time estimates: reading at ~180 words per minute plus ~2 minutes per
+  // practice problem. (The author-written `minutes` field overstated read time.)
+  const plainWords = (html) => String(html).replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").split(/\s+/).filter(Boolean).length;
+  const practiceCount = (m, l) => ((window.PRACTICE || {})[m.id + "/" + l.id] || []).length;
+  const readMinutes = (l) => Math.max(1, Math.round(plainWords(l.body) / 180));
+  const studyMinutes = (m, l) => readMinutes(l) + practiceCount(m, l) * 2;
+  const hours = Math.max(1, Math.round(COURSE.reduce((n, m) => n + m.lessons.reduce((a, l) => a + studyMinutes(m, l), 0), 0) / 60));
 
   const trackOf = (m) => TRACKS.find((t) => t.modules.includes(m.id));
   const trackMods = (t) => t.modules.map((id) => COURSE.find((m) => m.id === id)).filter(Boolean);
@@ -160,7 +234,7 @@
       if (!input.value.trim()) return close();
       box.hidden = false;
       box.innerHTML = items.length
-        ? items.map((it, i) => `<a href="${it.href}" class="${i === sel ? "on" : ""}" role="option"><span class="rt">${it.type}</span><b>${it.title}</b><small>${it.sub}</small></a>`).join("")
+        ? items.map((it, i) => `<a href="${hrefFor(it.href)}" class="${i === sel ? "on" : ""}" role="option"><span class="rt">${it.type}</span><b>${it.title}</b><small>${it.sub}</small></a>`).join("")
         : `<p class="none">No matches for “${H.esc(input.value)}”. Try a shorter word, like “filter” or “ESP32”.</p>`;
     };
     input.addEventListener("input", () => { sel = -1; paint(); });
@@ -168,7 +242,7 @@
     input.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { sel = Math.min(items.length - 1, sel + 1); paint(); e.preventDefault(); }
       else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); paint(); e.preventDefault(); }
-      else if (e.key === "Enter") { const it = items[sel < 0 ? 0 : sel]; if (it) { location.hash = it.href; input.value = ""; close(); input.blur(); } }
+      else if (e.key === "Enter") { const it = items[sel < 0 ? 0 : sel]; if (it) { navigate(it.href); input.value = ""; close(); input.blur(); } }
       else if (e.key === "Escape") { close(); input.blur(); }
     });
     box.addEventListener("click", (e) => { if (e.target.closest("a")) { input.value = ""; close(); document.body.classList.remove("search-open"); } });
@@ -284,7 +358,14 @@
   <div class="curriculum-summary">
     <div><b>${TRACKS.length}</b><span>tracks</span></div><div><b>${COURSE.length}</b><span>modules</span></div><div><b>${totalLessons}</b><span>lessons</span></div><div><b>${hours}h</b><span>estimated study time</span></div>
   </div>
-  <div class="curriculum-progress"><div class="curriculum-progress-head"><b>Your course progress</b><span>${pct()}% complete</span></div><div class="bar"><div style="width:${pct()}%"></div></div><p class="muted small">${doneLessons()} of ${totalLessons} lessons completed · ${COURSE.filter(quizPassed).length} of ${COURSE.length} module quizzes passed</p></div>
+  <div class="curriculum-progress"><div class="curriculum-progress-head"><b>Your course progress</b><span>${pct()}% complete</span></div><div class="bar"><div style="width:${pct()}%"></div></div><p class="muted small">${doneLessons()} of ${totalLessons} lessons completed · ${COURSE.filter(quizPassed).length} of ${COURSE.length} module quizzes passed · saved in this browser only</p>
+    <div class="progress-tools">
+      <a class="btn primary small" href="#/exam">Mixed practice test <span aria-hidden="true">→</span></a>
+      <button class="btn ghost small" type="button" id="p-export">Export progress</button>
+      <label class="btn ghost small">Import progress<input type="file" id="p-import" accept=".json,application/json" hidden></label>
+      <span id="p-msg" class="muted small" role="status" aria-live="polite"></span>
+    </div>
+  </div>
 </section>
 <div class="curriculum-stages">
   ${stages.map((stage) => {
@@ -295,6 +376,40 @@
     }).join("")}</div></section>`;
   }).join("")}
 </div>`;
+  }
+
+  // Progress is stored only in this browser, so let learners back it up and
+  // move it to another device as a small JSON file.
+  function wireCurriculum() {
+    const exportBtn = document.getElementById("p-export");
+    if (exportBtn) exportBtn.addEventListener("click", () => {
+      const payload = { app: "OpenCircuit Academy", version: 1, exportedAt: new Date().toISOString(), progress: state };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `opencircuit-progress-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+    const importInput = document.getElementById("p-import");
+    if (importInput) importInput.addEventListener("change", async () => {
+      const file = importInput.files && importInput.files[0];
+      if (!file) return;
+      const note = (text) => { const el = document.getElementById("p-msg"); if (el) el.textContent = text; };
+      try {
+        const raw = JSON.parse(await file.text());
+        const data = raw && typeof raw === "object" && raw.progress ? raw.progress : raw;
+        state = restoreProgress(data);
+        save();
+        render();
+        note("Progress imported and saved in this browser.");
+      } catch {
+        note("That file is not a valid OpenCircuit progress export.");
+        importInput.value = "";
+      }
+    });
   }
 
   function trackPage(t) {
@@ -381,7 +496,7 @@
   <div class="bar"><div style="width:${(modDone(m) / m.lessons.length) * 100}%"></div></div>
 </section>
 <ol class="lesson-list big">
-  ${m.lessons.map((l, k) => `<li class="${state.lessons[m.id + "/" + l.id] ? "done" : ""}"><a href="#/learn/${m.id}/${l.id}"><span class="chk"></span><span class="ln">${k + 1}</span><span>${l.title}${RECAPS[m.id + "/" + l.id] ? `<br><small class="muted" style="margin:0;font-family:var(--font);white-space:normal">${RECAPS[m.id + "/" + l.id].idea}</small>` : ""}</span><small>${l.minutes} min</small></a></li>`).join("")}
+  ${m.lessons.map((l, k) => `<li class="${state.lessons[m.id + "/" + l.id] ? "done" : ""}"><a href="#/learn/${m.id}/${l.id}"><span class="chk"></span><span class="ln">${k + 1}</span><span>${l.title}${RECAPS[m.id + "/" + l.id] ? `<br><small class="muted" style="margin:0;font-family:var(--font);white-space:normal">${RECAPS[m.id + "/" + l.id].idea}</small>` : ""}</span><small>${readMinutes(l)} min</small></a></li>`).join("")}
   <li class="quiz-li ${quizPassed(m) ? "done" : ""}"><a href="#/quiz/${m.id}"><span class="chk"></span><span class="ln">Q</span>Module quiz: ${m.quiz.length} questions<small>${quizPassed(m) ? "passed" : "pass: 80%"}</small></a></li>
 </ol>
 <div class="center"><a class="btn primary big" href="#/learn/${m.id}/${(m.lessons.find((l) => !state.lessons[m.id + "/" + l.id]) || m.lessons[0]).id}">Start module</a></div>`;
@@ -403,7 +518,7 @@
   <article class="lesson">
     ${crumbs([["Home", "#/"], [t.title, `#/track/${t.id}`], [m.title, `#/learn/${m.id}`], [l.title]])}
     <button class="btn ghost small map-btn" type="button" data-open-map>☰ Course map</button>
-    <div class="lesson-meta"><span>Lesson ${idx + 1} of ${m.lessons.length}</span><span>${l.minutes} min read</span>${pr ? `<span>${pr.length} practice problems</span>` : ""}</div>
+    <div class="lesson-meta"><span>Lesson ${idx + 1} of ${m.lessons.length}</span><span>${readMinutes(l)} min read</span>${pr ? `<span>${pr.length} practice problems</span>` : ""}</div>
     <div class="mod-progress" aria-hidden="true">${m.lessons.map((x, k) => `<i class="${k === idx ? "cur" : state.lessons[m.id + "/" + x.id] ? "done" : ""}"></i>`).join("")}</div>
     <h1>${l.title}</h1>
     ${rc ? `<div class="big-idea"><span class="eyebrow">In short</span><p>${rc.idea}</p></div>` : ""}
@@ -453,6 +568,7 @@
   <span class="eyebrow">Module quiz</span>
   <h1>${m.title}</h1>
   <p>${m.quiz.length} questions. Get ${Math.ceil(m.quiz.length * PASS)} right to pass. Every answer is explained — wrong answers are how you learn!${prev ? ` <br><b>Your best so far: ${prev.best}/${m.quiz.length}</b>` : ""}</p>
+  <p class="muted small">Revising for a test? Take a <a href="#/exam">mixed practice test</a> drawn from the whole course.</p>
 </section>
 <form class="quiz narrow" id="quiz">
   ${m.quiz.map((q, i) => `
@@ -500,16 +616,104 @@
       save();
       const mi = COURSE.indexOf(m);
       const nextMod = COURSE[mi + 1];
-      res.innerHTML = passed
+      res.innerHTML = fixLinks(
+        passed
         ? `<div class="result pass"><div class="big-emoji">🎉</div><h2>You scored ${score}/${m.quiz.length} — module passed!</h2>
            <p>${allPassed() ? "That was the last one. Your certificate is ready!" : "Brilliant work. On to the next adventure."}</p>
            <a class="btn primary big" href="${allPassed() ? "#/certificate" : nextMod ? `#/learn/${nextMod.id}` : "#/learn"}">${allPassed() ? "Get my certificate 🏆" : `Next: ${nextMod ? nextMod.title : "Learning path"} →`}</a></div>`
         : `<div class="result fail"><div class="big-emoji">💪</div><h2>You scored ${score}/${m.quiz.length}</h2>
            <p>You need ${Math.ceil(m.quiz.length * PASS)} to pass. Read the explanations above, revisit the lessons, and try again. No limit on attempts!</p>
-           <button class="btn primary" type="button" id="retry">Try again</button> <a class="btn ghost" href="#/learn/${m.id}">Review lessons</a></div>`;
+           <button class="btn primary" type="button" id="retry">Try again</button> <a class="btn ghost" href="#/learn/${m.id}">Review lessons</a></div>`
+      );
       if (passed) confetti();
       const retry = document.getElementById("retry");
       if (retry) retry.addEventListener("click", () => { form.reset(); form.querySelectorAll(".q").forEach((f) => { f.classList.remove("right", "wrong"); f.querySelector(".why").hidden = true; f.querySelectorAll(".opt").forEach((o) => o.classList.remove("is-answer", "is-wrong")); }); res.innerHTML = ""; window.scrollTo({ top: 0, behavior: "smooth" }); });
+      res.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+
+  /* ---------------- Mixed practice test ---------------- */
+  // Revision mode: random questions from every module, graded with the same
+  // explanations as module quizzes but without changing course progress.
+  let examSet = null;
+  function buildExam(n = 20) {
+    const pool = [];
+    COURSE.forEach((m) => m.quiz.forEach((q) => pool.push({ m, q })));
+    // A fixed seed during the static build keeps generated pages reproducible;
+    // learners get a fresh random draw on every visit.
+    let seed = 0x9e3779b9;
+    const rnd = () => {
+      if (!STATIC_BUILD) return Math.random();
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, Math.min(n, pool.length));
+  }
+  const examTotal = () => COURSE.reduce((n, m) => n + m.quiz.length, 0);
+  function exam() {
+    if (!examSet) examSet = buildExam(20);
+    const qs = examSet;
+    return `
+<section class="page-head narrow">
+  ${crumbs([["Home", "#/"], ["Learn", "#/learn"], ["Mixed practice test"]])}
+  <span class="eyebrow">Mixed practice test</span>
+  <h1>${qs.length} questions from across the course</h1>
+  <p>A quick revision check drawn at random from all ${examTotal()} questions in the course. It does not change your module quiz progress or certificate, and nothing is stored. Aim for ${Math.ceil(qs.length * PASS)} or more, then revisit the lessons behind anything you miss.</p>
+</section>
+<form class="quiz narrow" id="exam-form">
+  ${qs.map((it, i) => `
+  <fieldset class="q" data-i="${i}">
+    <legend><span class="qn">Q${i + 1}</span>${it.q.q}<small class="exam-src">From: ${it.m.title}</small></legend>
+    <div class="opts">${it.q.options.map((o, k) => `<label class="opt"><input type="radio" name="ex${i}" value="${k}"><span>${o}</span></label>`).join("")}</div>
+    <div class="why" hidden></div>
+  </fieldset>`).join("")}
+  <div class="quiz-foot"><button class="btn primary big" type="submit">Check my answers</button> <button class="btn ghost" type="button" id="exam-new">New test</button></div>
+  <div id="exam-result"></div>
+</form>`;
+  }
+  function wireExam() {
+    const form = document.getElementById("exam-form");
+    if (!form) return;
+    const newBtn = document.getElementById("exam-new");
+    if (newBtn) newBtn.addEventListener("click", () => { examSet = null; render(); });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const qs = examSet || [];
+      let score = 0, missing = 0;
+      const wrongMods = [];
+      qs.forEach((it, i) => {
+        const fs = form.querySelector(`[data-i="${i}"]`);
+        const picked = form.querySelector(`input[name="ex${i}"]:checked`);
+        fs.classList.remove("right", "wrong", "missing");
+        fs.querySelectorAll(".opt").forEach((o) => o.classList.remove("is-answer", "is-wrong"));
+        if (!picked) { missing++; fs.classList.add("missing"); return; }
+        const ok = +picked.value === it.q.answer;
+        if (ok) score++;
+        else if (!wrongMods.includes(it.m)) wrongMods.push(it.m);
+        fs.classList.add(ok ? "right" : "wrong");
+        fs.querySelectorAll(".opt")[it.q.answer].classList.add("is-answer");
+        if (!ok) picked.closest(".opt").classList.add("is-wrong");
+        const why = fs.querySelector(".why");
+        why.hidden = false;
+        why.innerHTML = `${ok ? "✅ Correct!" : "❌ Not quite."} ${it.q.why}`;
+      });
+      const res = document.getElementById("exam-result");
+      if (missing) {
+        res.innerHTML = `<div class="result warn">Please answer all questions — ${missing} left.</div>`;
+        form.querySelector(".missing").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const scorePct = Math.round((score / qs.length) * 100);
+      const good = score / qs.length >= PASS;
+      res.innerHTML = fixLinks(`<div class="result ${good ? "pass" : "fail"}"><div class="big-emoji">${good ? "🎯" : "📚"}</div><h2>You scored ${score}/${qs.length} (${scorePct}%)</h2>
+        <p>${good ? "Strong revision. Start a new test, or head back to your next module." : "Read the explanations above, then revisit the lessons behind the questions you missed."}</p>
+        ${wrongMods.length ? `<p class="muted small">Suggested review</p><div class="btn-row">${wrongMods.map((m) => `<a class="btn ghost small" href="#/learn/${m.id}">${m.title}</a>`).join("")}</div>` : ""}</div>`);
       res.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
@@ -521,7 +725,7 @@
 
   function projCard(p) {
     return `
-        <a class="proj-card" href="#/projects/${p.id}">
+        <a class="proj-card" href="${hrefFor(`/projects/${p.id}`)}">
           <div class="tags"><span class="plat ${p.platform}">${PLATFORMS[p.platform].short}</span>${CATEGORIES[p.category].name !== PLATFORMS[p.platform].short ? `<span class="cat-tag">${CATEGORIES[p.category].name}</span>` : ""}</div>
           <h3>${p.title}</h3>
           <p>${p.learn.join(" · ")}</p>
@@ -529,8 +733,19 @@
         </a>`;
   }
 
+  // Same filter the interactive page uses, kept pure so the static build can
+  // pre-render a full project list instead of an empty grid.
+  function filteredProjects() {
+    return PROJECTS.filter((p) =>
+      (projFilter.cat === "all" || p.category === projFilter.cat) &&
+      (projFilter.plat === "all" || p.platform === projFilter.plat) &&
+      (projFilter.diff === "all" || p.difficulty === projFilter.diff));
+  }
+
   function projects(cat) {
     if (cat && CATEGORIES[cat]) { projFilter.cat = cat; projFilter.plat = "all"; }
+    else if (!cat) { projFilter.cat = "all"; projFilter.plat = "all"; }
+    const initial = filteredProjects();
     return `
 <section class="page-head">
   ${crumbs([["Home", "#/"], ["Projects"]])}
@@ -538,19 +753,19 @@
   <p>Learning sticks when you build. Every project includes the parts, connections and code (or the lab procedure), and what you should see. Pick a category:</p>
 </section>
 <div class="cat-tabs" id="f-cat" role="tablist">
-  <button data-v="all">All <small>${PROJECTS.length}</small></button>
-  ${Object.entries(CATEGORIES).map(([k, c]) => `<button data-v="${k}">${c.name} <small>${catCount(k)}</small></button>`).join("")}
+  <button data-v="all" class="${projFilter.cat === "all" ? "on" : ""}">All <small>${PROJECTS.length}</small></button>
+  ${Object.entries(CATEGORIES).map(([k, c]) => `<button data-v="${k}" class="${projFilter.cat === k ? "on" : ""}">${c.name} <small>${catCount(k)}</small></button>`).join("")}
 </div>
-<p class="cat-desc" id="cat-desc"></p>
+<p class="cat-desc" id="cat-desc">${projFilter.cat === "all" ? "Microcontroller builds, VLSI designs, simulations and lab experiments." : CATEGORIES[projFilter.cat].desc}</p>
 <div class="filters">
   <div class="filter-row" id="f-plat"></div>
   <div class="filter-row" id="f-diff"><span>Level</span>
     <button class="fchip" data-v="all">Any</button>
     ${DIFFS.map((d) => `<button class="fchip" data-v="${d}">${d}</button>`).join("")}
-    <span class="proj-count" id="p-count"></span>
+    <span class="proj-count" id="p-count">${initial.length} shown</span>
   </div>
 </div>
-<div class="proj-grid" id="p-grid"></div>`;
+<div class="proj-grid" id="p-grid">${initial.length ? initial.map(projCard).join("") : `<p class="muted">No projects match. Try another level.</p>`}</div>`;
   }
 
   function wireProjects() {
@@ -692,7 +907,7 @@ ${verifyOnly ? `<section class="page-head narrow"><h1>Verify a certificate</h1><
     <button class="btn primary" id="cgen">Generate certificate</button>
   </div>
   <div class="cert-view" id="cview" hidden><canvas id="cert" width="1600" height="1130"></canvas>
-    <div class="btn-row center"><button class="btn primary" id="cdl">Download PNG</button><button class="btn ghost" id="cprint" ${window.claude ? "hidden" : ""}>Print or save as PDF</button></div>
+    <div class="btn-row center"><button class="btn primary" id="cdl">Download PNG</button><button class="btn ghost" id="cprint">Print or save as PDF</button></div>
     <p class="muted small center" id="cmsg"></p>
     <div class="share-box" id="cshare"></div>
   </div>` : `
@@ -820,22 +1035,17 @@ ${verifyOnly ? `<section class="page-head narrow"><h1>Verify a certificate</h1><
         state.name = name; save();
         document.getElementById("cview").hidden = false;
         const id = drawCert(name);
-        document.getElementById("cdl").onclick = async () => {
+        document.getElementById("cdl").onclick = () => {
           const filename = `OpenCircuit-Certificate-${id}.png`;
           const canvas = document.getElementById("cert");
           const msg = document.getElementById("cmsg");
-          // Inside the claude.ai viewer, files are offered through the downloads capability.
-          const downloads = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
-          if (downloads) {
-            const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
-            try { await downloads.save({ filename, data: blob }); msg.textContent = "Certificate saved."; }
-            catch (err) { msg.textContent = err && err.code === "declined" ? "" : "Saving isn't available here. Right-click or long-press the certificate to save the image."; }
-            return;
-          }
           const a = document.createElement("a");
           a.download = filename;
           a.href = canvas.toDataURL("image/png");
+          document.body.appendChild(a);
           a.click();
+          a.remove();
+          if (msg) msg.textContent = "Certificate image downloaded. If nothing happened, right-click or long-press the certificate to save it.";
         };
         document.getElementById("cprint").onclick = () => window.print();
         renderShare(name, completionDate(), id);
@@ -880,22 +1090,22 @@ ${verifyOnly ? `<section class="page-head narrow"><h1>Verify a certificate</h1><
   }
 
   function render() {
-    const hash = location.hash.replace(/^#/, "") || "/";
-    const parts = hash.split("/").filter(Boolean);
+    const parts = currentParts();
     let html, after, title = "OpenCircuit Academy";
     const mod = (id) => COURSE.find((m) => m.id === id);
 
-    if (!parts.length) html = home();
-    else if (parts[0] === "learn" && !parts[1]) { html = curriculum(); title = "Learning path"; }
+    if (!parts.length) { html = home(); title = HOME_TITLE; }
+    else if (parts[0] === "learn" && !parts[1]) { html = curriculum(); title = "Learning path"; after = wireCurriculum; }
     else if (parts[0] === "learn" && mod(parts[1]) && !parts[2]) { const m = mod(parts[1]); html = moduleOverview(m); title = m.title; }
     else if (parts[0] === "learn" && mod(parts[1])) {
       const m = mod(parts[1]), l = m.lessons.find((x) => x.id === parts[2]);
       if (l) { html = lesson(m, l); title = l.title; after = wireToc; } else html = notFound();
     }
     else if (parts[0] === "quiz" && mod(parts[1])) { const m = mod(parts[1]); html = quiz(m); after = () => wireQuiz(m); title = "Quiz: " + m.title; }
+    else if (parts[0] === "exam") { html = exam(); after = wireExam; title = "Mixed practice test"; }
     else if (parts[0] === "projects" && !parts[1]) { html = projects(); title = "Projects"; after = wireProjects; }
     else if (parts[0] === "projects" && parts[1] === "type") { html = projects(parts[2]); title = "Projects"; after = wireProjects; }
-    else if (parts[0] === "track") { const t = TRACKS.find((x) => x.id === parts[1]); html = t ? trackPage(t) : notFound(); if (t) title = t.title; }
+    else if (parts[0] === "track") { const t = TRACKS.find((x) => x.id === parts[1]); html = t ? trackPage(t) : notFound(); if (t) title = `${t.title} — learning branch`; }
     else if (parts[0] === "projects") { const p = PROJECTS.find((x) => x.id === parts[1]); html = p ? project(p) : notFound(); if (p) { title = p.title; after = () => wireProject(p); } }
     else if (parts[0] === "glossary") {
       html = glossary(); title = "Glossary";
@@ -906,21 +1116,23 @@ ${verifyOnly ? `<section class="page-head narrow"><h1>Verify a certificate</h1><
           document.querySelectorAll(".g-item").forEach((it) => (it.hidden = !it.textContent.toLowerCase().includes(q)));
         };
         input.addEventListener("input", filter);
-        if (parts[1]) { input.value = decodeURIComponent(parts.slice(1).join("/")); filter(); }
+        if (parts[1]) { input.value = parts.slice(1).join("/"); filter(); }
       };
     }
     else if (parts[0] === "certificate") { html = certificate(); after = wireCertificate; title = "Certificate"; }
     else if (parts[0] === "verify") { html = certificate(true); after = () => { wireCertificate(); prefillVerify(parts); }; title = "Verify a certificate"; }
     else html = notFound();
 
-    app.innerHTML = html;
-    document.title = title === "OpenCircuit Academy" ? title : `${title} · OpenCircuit Academy`;
+    app.innerHTML = fixLinks(html);
+    document.title = title === "OpenCircuit Academy" || title === HOME_TITLE ? title : `${title} · OpenCircuit Academy`;
     setActiveNav("/" + (parts[0] === "track" ? "learn" : parts[0] || ""));
-    window.mountWidgets(app);
-    if (after) after();
-    window.scrollTo(0, 0);
-    app.focus({ preventScroll: true });
-    document.body.classList.remove("nav-open", "map-open", "search-open");
+    if (!STATIC_BUILD) {
+      window.mountWidgets(app);
+      if (after) after();
+      window.scrollTo(0, 0);
+      app.focus({ preventScroll: true });
+      document.body.classList.remove("nav-open", "map-open", "search-open");
+    }
   }
 
   /* ---------------- Global events ---------------- */
@@ -989,13 +1201,70 @@ ${verifyOnly ? `<section class="page-head narrow"><h1>Verify a certificate</h1><
       return;
     }
     clearTimeout(resetArmed); resetArmed = null;
-    state = { lessons: {}, quiz: {}, recaps: {}, name: "" }; save(); render();
+    state = { lessons: {}, quiz: {}, recaps: {}, parts: {}, name: "" }; save(); render();
     resetLink.textContent = "Progress reset";
     setTimeout(() => (resetLink.textContent = "Reset my progress"), 2000);
   });
 
+  // Turn hash links in the static shell (header, footer) into real paths.
+  document.querySelectorAll('a[href^="#/"]').forEach((a) => {
+    if (!a.closest("#app")) a.setAttribute("href", hrefFor(a.getAttribute("href").slice(2)));
+  });
+
+  // Client-side navigation for internal links: push the real URL and render.
+  // External links, new-tab clicks and modified clicks are left to the browser.
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    const raw = a.getAttribute("href");
+    if (!raw || raw.startsWith("mailto:") || raw.startsWith("tel:") || raw.startsWith("javascript:")) return;
+    let url;
+    try { url = new URL(a.href, location.href); } catch { return; }
+    if (url.origin !== location.origin) return;
+    let route = null;
+    if (raw.startsWith("#/")) route = raw.slice(2);
+    else if (url.pathname + "/" === BASE) route = "";
+    else if (url.pathname.startsWith(BASE)) route = url.pathname.slice(BASE.length).replace(/\/+$/, "");
+    if (route === null) return;
+    // Only intercept links the course app knows how to render; other files
+    // (sitemap, images, docs) are left to normal browser navigation.
+    const routeOk = !route || /^(learn|quiz|exam|projects|track|glossary|certificate)(\/|$)/.test(route);
+    if (!routeOk) return;
+    e.preventDefault();
+    navigate(route);
+  });
+
   wireSearch();
-  window.addEventListener("hashchange", render);
+  window.addEventListener("popstate", render);
+  // Legacy "#/learn/…" links keep working and are rewritten to clean paths.
+  window.addEventListener("hashchange", () => {
+    if (location.hash.startsWith("#/")) {
+      const route = location.hash.slice(2);
+      if (!route.startsWith("verify/")) history.replaceState(null, "", hrefFor(route));
+      render();
+    }
+  });
+
+  // Offline support: after the first visit the whole course works without a network.
+  if (!STATIC_BUILD && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    navigator.serviceWorker.register(BASE + "sw.js").catch(() => {});
+  }
+
+  // Static-site generator hook (tools/build.mjs): render any route to HTML
+  // inside Node with a tiny DOM shim. Never runs in a real browser.
+  if (STATIC_BUILD) {
+    window.__ocInfo = { hours, totalLessons, modules: COURSE.length, projects: PROJECTS.length, simulators: labCount };
+    window.__ocRender = (route, linkRoot) => {
+      if (linkRoot != null) window.__LINK_ROOT__ = linkRoot;
+      const p = String(route || "").replace(/^\/+|\/+$/g, "");
+      location.pathname = BASE + (p ? p + "/" : "");
+      location.hash = "";
+      render();
+      return { html: app.innerHTML, title: document.title };
+    };
+  }
+
   updateHeader();
   render();
 })();

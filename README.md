@@ -2,9 +2,7 @@
 
 **A free, open learning path for electronics — from absolute beginner to confident builder.**
 
-[**Start learning →**](https://mathewsv-manoj.github.io/open-source-electronics-try-/) · [**Read the learning syllabus →**](docs/electronics-syllabus.md) · [**Contribute →**](CONTRIBUTING.md)
-
-![OpenCircuit Academy home page](docs/screenshots/home.png)
+[**Start learning →**](https://mathewsv-manoj.github.io/opencircuit-academy/) · [**Read the learning syllabus →**](docs/electronics-syllabus.md) · [**Contribute →**](CONTRIBUTING.md)
 
 OpenCircuit Academy helps learners move from *understanding a concept* to *using it in a circuit or project*. It is designed for self-learners, school and college students, makers, and anyone curious about electronics. You do not need prior electronics knowledge to begin.
 
@@ -34,9 +32,14 @@ The course is organised into **8 learning branches**:
 | Power Electronics | Converters, inverters, motor drives, batteries and renewable energy |
 | Industry & Careers | PCB design, product development, testing, careers and engineering workflows |
 
-The current course catalogue contains 17 modules. The repository also includes lesson recaps, practice material, quizzes, GATE-oriented notes, a searchable glossary and interactive browser-based simulators. Counts can change as community contributions are reviewed; the live course is the source of truth.
+The course currently contains **17 modules**, **74 lessons**, **233 quiz questions**, **148 worked practice problems**, **43 projects**, **52 glossary terms** and **22 interactive simulators** across the 8 branches. Lessons also include GATE-oriented notes and active-recall recap sprints. Counts can change as contributions are reviewed; the live course is the source of truth.
 
-![A logic gate simulator inside a lesson](docs/screenshots/simulator.png)
+### Learner features
+
+- **Real pages for every lesson and project.** Each route has its own URL, title and description, so pages can be bookmarked, shared and found by search engines — and lessons remain readable even with JavaScript turned off.
+- **Works offline.** A service worker caches the course after the first visit, and the site can be installed as a web app from a supporting browser.
+- **Progress you control.** Progress is saved in the browser, with export/import of a small JSON backup file so it can move between devices.
+- **Practice and revision.** Every lesson has worked problems; every module has an explained quiz; a mixed practice test draws random questions from the whole question bank without affecting course progress.
 
 ## Learn by doing: projects and experiments
 
@@ -46,8 +49,6 @@ Projects connect the lesson to a practical outcome. The current collection spans
 - **VLSI projects:** Verilog designs with testbench-oriented workflows.
 - **Simulation projects:** signal processing, modulation and circuit simulation.
 - **Lab exercises:** rectifiers, regulators, amplifiers, oscillators, logic ICs and 555 timer circuits.
-
-![The projects page](docs/screenshots/projects.png)
 
 Before building hardware, check component ratings, power limits, wiring and datasheets. Mains-voltage and high-energy experiments must only be performed with qualified supervision and appropriate lab facilities.
 
@@ -87,15 +88,13 @@ For each topic, follow this loop:
 5. **Build:** Complete a related mini-project or lab exercise.
 6. **Explain:** Write a short note or teach the concept to someone else.
 
-Use the progress indicator to continue where you left off. Progress is stored locally in your browser; clearing browser storage may erase it.
+Use the progress indicator to continue where you left off. Progress is stored locally in your browser; clearing browser storage may erase it. Use **Export progress** / **Import progress** on the [learning path](https://mathewsv-manoj.github.io/opencircuit-academy/learn/) page to keep a backup or move your progress to another device.
 
 ## Quizzes and completion certificate
 
 Module quizzes are intended as self-checks. The current site generates a browser-side completion certificate after the required quiz results are achieved.
 
 **Important:** This is a self-issued record of course completion. It is not an accredited academic credential, professional certification or externally verified assessment. Certificate data is generated in the learner's browser and is not backed by a central verification service.
-
-![Sample certificate](docs/screenshots/certificate.png)
 
 ## Open source means you can help shape it
 
@@ -112,15 +111,17 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Beginner-
 
 ## Run locally
 
-This is a static site and does not require a build step:
+The site is plain HTML, CSS and JavaScript with **no runtime dependencies**. A small zero-dependency Node script (Node 18+) pre-renders every route to a real HTML page and generates `sitemap.xml`; the generated files are committed, so you do not need to install anything:
 
 ```bash
-git clone https://github.com/MathewsV-Manoj/open-source-electronics-try-.git
-cd open-source-electronics-try-
-python3 -m http.server 8000
+git clone https://github.com/MathewsV-Manoj/opencircuit-academy.git
+cd opencircuit-academy
+npm run build   # optional: regenerate static pages + sitemap after editing content
+npm run serve   # preview at http://localhost:8000/
+npm test        # rebuild, then run content, link and PWA checks
 ```
 
-Open http://localhost:8000 in your browser.
+There is no `npm install` step. Any static file server works too (for example `python3 -m http.server 8000`), but `npm run serve` also handles clean URLs and the custom 404 page.
 
 ### Where content lives
 
@@ -129,9 +130,23 @@ Open http://localhost:8000 in your browser.
 - Interactive simulators: `assets/js/widgets.js`
 - Learning branches: `assets/js/content/tracks.js` and `tracks-depth.js`
 - Practice questions: `assets/js/content/practice.js`
-- Projects: `assets/js/content/projects.js` and `projects-more.js`
+- Projects: `assets/js/content/projects.js`, `projects-more.js` and `project-depth.js`
 - Lesson recaps: `assets/js/content/recaps.js` and `recaps-more.js`
-- Curriculum guide: `docs/electronics-syllabus.md`
+- Page shell and metadata template: `tools/shell.html`
+- Router, progress, quiz and exam logic: `assets/js/app.js`
+- Site generator and tests: `tools/build.mjs`, `tools/test.mjs`
+
+Lesson and project pages (`learn/`, `projects/`, `track/`, `quiz/`, `glossary/`, `certificate/`, `exam/`, `index.html`, `404.html`, `sitemap.xml`, `robots.txt`) are **generated** by `npm run build`. Edit the source files above, rebuild, and commit the regenerated pages.
+
+## Accessibility and privacy
+
+- The core reading experience works without JavaScript: every lesson, project, module overview, branch page and glossary is pre-rendered with real links.
+- There are no accounts, cookies, ads or third-party trackers. Progress lives in `localStorage` on your device.
+- Interactive simulators and quizzes need JavaScript; offline support uses a service worker on HTTPS or localhost.
+
+## AI assistance and transparency
+
+The initial codebase, lesson drafts, worked examples and documentation were produced with substantial assistance from AI tools (Anthropic's Claude) under the maintainer's direction, then reviewed and edited by a human. AI tools are not listed as authors or credited as contributors; the maintainer is responsible for accuracy, licensing and safety. See [docs/ai-use.md](docs/ai-use.md) for the full disclosure and the policy for future contributions.
 
 ## Project principles
 
@@ -144,7 +159,7 @@ Open http://localhost:8000 in your browser.
 
 ## Maintainer
 
-Created by **Mathews V Manoj**, Electronics & Communication Engineering student at Muthoot Institute of Technology and Science, Kerala.
+Created and maintained by **Mathews V Manoj**, Electronics & Communication Engineering student at Muthoot Institute of Technology and Science, Kerala.
 
 - GitHub: [@MathewsV-Manoj](https://github.com/MathewsV-Manoj)
 - LinkedIn: [Mathews V Manoj](https://www.linkedin.com/in/mathews-v-manoj)

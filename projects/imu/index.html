@@ -1,0 +1,192 @@
+<!-- Generated from tools/shell.html by tools/build.mjs. Do not edit directly. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attitude Indicator with MPU6050 · OpenCircuit Academy</title>
+  <meta name="description" content="The MPU6050 contains a 3-axis accelerometer and a 3-axis gyroscope . At rest, the accelerometer measures only gravity, so the direction of the gravity…">
+  <meta name="author" content="Mathews V Manoj">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mathewsv-manoj.github.io/opencircuit-academy/projects/imu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenCircuit Academy">
+  <meta property="og:title" content="Attitude Indicator with MPU6050 · OpenCircuit Academy">
+  <meta property="og:description" content="The MPU6050 contains a 3-axis accelerometer and a 3-axis gyroscope . At rest, the accelerometer measures only gravity, so the direction of the gravity…">
+  <meta property="og:url" content="https://mathewsv-manoj.github.io/opencircuit-academy/projects/imu/">
+  <meta property="og:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCircuit Academy: a free electronics course by Mathews V Manoj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Attitude Indicator with MPU6050 · OpenCircuit Academy">
+  <meta name="twitter:description" content="The MPU6050 contains a 3-axis accelerometer and a 3-axis gyroscope . At rest, the accelerometer measures only gravity, so the direction of the gravity…">
+  <meta name="twitter:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M4 50h18l8-22 12 44 12-44 12 44 8-22h22' fill='none' stroke='%23b8561b' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="readbar" class="readbar" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="logo" href="../../"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 3 10 3-10 3 10 2-5h5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Open<b>Circuit</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../learn/" data-r="/learn">Learn</a>
+      <a href="../../projects/" data-r="/projects">Projects</a>
+      <a href="../../glossary/" data-r="/glossary">Glossary</a>
+      <a href="../../certificate/" data-r="/certificate">Certificate</a>
+    </nav>
+    <div class="search-wrap" id="search-wrap">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, projects, terms" aria-label="Search the course" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="q-res" class="q-res" role="listbox" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a id="ring" class="ring" href="../../learn/" aria-label="Course progress"><span>0%</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="map-scrim" aria-hidden="true"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">JavaScript is turned off, so the simulators, search and quizzes will not run — but every lesson, project and glossary term is still readable below and through the links on this page.</p></noscript>
+    
+<div class="proj-layout">
+  <article class="lesson">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/">Projects</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/type/mcu/">Microcontroller</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Attitude Indicator with MPU6050</span></nav>
+    <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+    <h1>Attitude Indicator with MPU6050</h1>
+    <h2>How it works</h2>
+    <p>The MPU6050 contains a 3-axis <b>accelerometer</b> and a 3-axis <b>gyroscope</b>. At rest, the accelerometer measures only gravity, so the direction of the gravity vector tells you how the board is tilted: <b>pitch</b> (nose up/down) and <b>roll</b> (wing up/down). We talk to the chip directly over I²C: write 0 to register 0x6B to wake it, then read six bytes starting at register 0x3B.</p>
+      <div class="formula"><div class="formula-main">roll = atan2(a<sub>y</sub>, a<sub>z</sub>) &nbsp; · &nbsp; pitch = atan2(−a<sub>x</sub>, √(a<sub>y</sub>² + a<sub>z</sub>²))</div></div>
+    <div class="result-box"><span class="eyebrow">What success looks like</span><p>Pitch and roll read near 0° when flat and follow the board smoothly as you tilt it in the Serial Plotter.</p></div>
+    <h2>You'll need</h2>
+    <p class="muted small">Tick items off as you collect them.</p>
+    <ul class="parts-list"><li><label><input type="checkbox" data-part="0" ><span>Arduino Uno</span></label></li><li><label><input type="checkbox" data-part="1" ><span>MPU6050 module (GY-521)</span></label></li><li><label><input type="checkbox" data-part="2" ><span>Jumper wires</span></label></li></ul>
+    <h2>Connections</h2>
+    <ol class="steps"><li>MPU6050 VCC → 5V (the GY-521 module has its own regulator), GND → GND.</li><li>SDA → A4, SCL → A5 (the Uno's I²C pins).</li><li>Open the Serial Plotter (Tools → Serial Plotter) at 115200 baud and tilt the board.</li></ol>
+    
+    <h2>Code</h2>
+    <div class="code"><div class="code-head"><span>cpp</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c-kw">#include</span> &lt;Wire.h&gt;
+
+<span class="c-kw">const</span> <span class="c-kw">int</span> MPU = 0x68;             <span class="c-com">// I2C address (AD0 pin low)</span>
+
+<span class="c-kw">int16_t</span> read16() {
+  <span class="c-kw">int16_t</span> hi = Wire.read();       <span class="c-com">// high byte arrives first</span>
+  <span class="c-kw">return</span> (hi &lt;&lt; <span class="c-num">8</span>) | Wire.read();
+}
+
+<span class="c-kw">void</span> setup() {
+  Serial.begin(<span class="c-num">115200</span>);
+  Wire.begin();
+  Wire.beginTransmission(MPU);
+  Wire.write(0x6B);               <span class="c-com">// PWR_MGMT_1 register</span>
+  Wire.write(<span class="c-num">0</span>);                  <span class="c-com">// 0 = wake up</span>
+  Wire.endTransmission();
+}
+
+<span class="c-kw">void</span> loop() {
+  Wire.beginTransmission(MPU);
+  Wire.write(0x3B);               <span class="c-com">// ACCEL_XOUT_H: first accelerometer register</span>
+  Wire.endTransmission(<span class="c-kw">false</span>);    <span class="c-com">// keep the bus for a repeated start</span>
+  Wire.requestFrom(MPU, <span class="c-num">6</span>, <span class="c-kw">true</span>);
+
+  <span class="c-kw">float</span> ax = read16(), ay = read16(), az = read16();
+  <span class="c-kw">float</span> roll  = atan2(ay, az) * <span class="c-num">180.0</span> / PI;
+  <span class="c-kw">float</span> pitch = atan2(-ax, sqrt(ay * ay + az * az)) * <span class="c-num">180.0</span> / PI;
+
+  Serial.print(<span class="c-str">"Pitch:"</span>);
+  Serial.print(pitch);
+  Serial.print(<span class="c-str">" Roll:"</span>);
+  Serial.println(roll);
+  delay(<span class="c-num">50</span>);
+}</code></pre></div>
+    <h2>Troubleshooting</h2><dl class="fixes"><div><dt>All zeros</dt><dd>the chip isn't awake — check the 0x6B write, and SDA/SCL on A4/A5.</dd></div><div><dt>Nothing found at 0x68</dt><dd>run the I²C scanner from Module 7; AD0 high moves it to 0x69.</dd></div><div><dt>Values jump when moving</dt><dd>that's accelerometer noise — add the complementary filter challenge.</dd></div></dl>
+    <div class="challenge"><span class="eyebrow">Take it further</span><p>Accelerometers are noisy when moving. Read the gyroscope too (registers 0x43–0x48) and combine both with a complementary filter: angle = 0.98 × (angle + gyro × dt) + 0.02 × accelAngle.</p></div>
+    <aside class="callout mistake"><div class="callout-title">Watch out</div><p>Double-check polarity (LEDs, electrolytic capacitors, diodes), connect all grounds together, and switch off the supply before changing connections.</p></aside>
+  </article>
+  <aside class="spec-card">
+    <h4>At a glance</h4>
+    <dl>
+      <div><dt>Category</dt><dd>Microcontroller</dd></div>
+      <div><dt>Platform</dt><dd>Arduino Uno</dd></div>
+      <div><dt>Level</dt><dd><span class="diff-meter" title="Advanced"><i class="on"></i><i class="on"></i><i class="on"></i></span> Advanced</dd></div>
+      <div><dt>Time</dt><dd>1–2 hours</dd></div>
+      <div><dt>Cost</dt><dd>₹150 + Arduino</dd></div>
+      <div><dt>Code</dt><dd>C++ (Arduino)</dd></div>
+    </dl>
+    <div class="learn"><span class="eyebrow">You'll learn</span><ul><li>I²C register-level reading</li><li>Accelerometer maths (pitch & roll)</li><li>The sensor inside every drone and aircraft</li></ul></div>
+    <div class="learn"><span class="eyebrow">Read first</span><ul class="read-first"><li class=""><a href="../../learn/embedded/protocols/"><span class="chk"></span>Communication: UART, I²C & SPI</a></li><li class=""><a href="../../learn/embedded/registers/"><span class="chk"></span>Inside the MCU: memory & registers</a></li><li class=""><a href="../../learn/wireless/sat-radar/"><span class="chk"></span>Satellites, navigation and radar</a></li></ul></div>
+  </aside>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="about">
+        <p class="f-title">Made by Mathews V Manoj</p>
+        <p class="role">Electronics &amp; Communication Engineering student · Muthoot Institute of Technology and Science (KTU), Kerala</p>
+        <p class="role">Open source under the MIT licence · <a href="https://github.com/MathewsV-Manoj/opencircuit-academy">Source, issues and contributions</a></p>
+      </div>
+      <div class="contact">
+        <p class="f-title">Get in touch</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+        <ul>
+          <li><span>Email</span><a href="mailto:mathewvmanoj8@gmail.com">mathewvmanoj8@gmail.com</a><button class="copy-txt" type="button" data-copy="mathewvmanoj8@gmail.com">Copy</button></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener">in/mathews-v-manoj</a></li>
+        </ul>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <p class="f-title">Site</p>
+        <a href="../../learn/">Course</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../certificate/">Certificate</a>
+        <a href="#" id="reset">Reset my progress</a>
+      </nav>
+    </div>
+    <div class="f-bottom">OpenCircuit Academy · Free and open source · © 2026 Mathews V Manoj</div>
+  </footer>
+
+  <script src="../../assets/js/core.js"></script>
+  <script src="../../assets/js/content/01-basics.js"></script>
+  <script src="../../assets/js/content/02-components.js"></script>
+  <script src="../../assets/js/content/03-circuits.js"></script>
+  <script src="../../assets/js/content/04-semiconductors.js"></script>
+  <script src="../../assets/js/content/05-digital.js"></script>
+  <script src="../../assets/js/content/06-arduino.js"></script>
+  <script src="../../assets/js/content/07-embedded.js"></script>
+  <script src="../../assets/js/content/08-vlsi.js"></script>
+  <script src="../../assets/js/content/09-boards.js"></script>
+  <script src="../../assets/js/content/10-analog.js"></script>
+  <script src="../../assets/js/content/11-digital-systems.js"></script>
+  <script src="../../assets/js/content/12-vlsi2.js"></script>
+  <script src="../../assets/js/content/13-comm.js"></script>
+  <script src="../../assets/js/content/14-dcomm.js"></script>
+  <script src="../../assets/js/content/15-wireless.js"></script>
+  <script src="../../assets/js/content/16-power.js"></script>
+  <script src="../../assets/js/content/17-industry.js"></script>
+  <script src="../../assets/js/content/tracks.js"></script>
+  <script src="../../assets/js/content/tracks-depth.js"></script>
+  <script src="../../assets/js/content/recaps.js"></script>
+  <script src="../../assets/js/content/recaps-more.js"></script>
+  <script src="../../assets/js/content/projects.js"></script>
+  <script src="../../assets/js/content/projects-more.js"></script>
+  <script src="../../assets/js/content/project-depth.js"></script>
+  <script src="../../assets/js/content/practice.js"></script>
+  <script src="../../assets/js/widgets.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

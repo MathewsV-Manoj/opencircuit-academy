@@ -1,0 +1,159 @@
+<!-- Generated from tools/shell.html by tools/build.mjs. Do not edit directly. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decade Counter with 7-Segment Display · OpenCircuit Academy</title>
+  <meta name="description" content="The 555 produces about 1 pulse per second. The 7490 counts pulses in binary-coded decimal (0000 to 1001, then back to 0000). The 7447 turns each 4-bit…">
+  <meta name="author" content="Mathews V Manoj">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mathewsv-manoj.github.io/opencircuit-academy/projects/lab-counter/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenCircuit Academy">
+  <meta property="og:title" content="Decade Counter with 7-Segment Display · OpenCircuit Academy">
+  <meta property="og:description" content="The 555 produces about 1 pulse per second. The 7490 counts pulses in binary-coded decimal (0000 to 1001, then back to 0000). The 7447 turns each 4-bit…">
+  <meta property="og:url" content="https://mathewsv-manoj.github.io/opencircuit-academy/projects/lab-counter/">
+  <meta property="og:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCircuit Academy: a free electronics course by Mathews V Manoj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Decade Counter with 7-Segment Display · OpenCircuit Academy">
+  <meta name="twitter:description" content="The 555 produces about 1 pulse per second. The 7490 counts pulses in binary-coded decimal (0000 to 1001, then back to 0000). The 7447 turns each 4-bit…">
+  <meta name="twitter:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M4 50h18l8-22 12 44 12-44 12 44 8-22h22' fill='none' stroke='%23b8561b' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="readbar" class="readbar" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="logo" href="../../"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 3 10 3-10 3 10 2-5h5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Open<b>Circuit</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../learn/" data-r="/learn">Learn</a>
+      <a href="../../projects/" data-r="/projects">Projects</a>
+      <a href="../../glossary/" data-r="/glossary">Glossary</a>
+      <a href="../../certificate/" data-r="/certificate">Certificate</a>
+    </nav>
+    <div class="search-wrap" id="search-wrap">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, projects, terms" aria-label="Search the course" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="q-res" class="q-res" role="listbox" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a id="ring" class="ring" href="../../learn/" aria-label="Course progress"><span>0%</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="map-scrim" aria-hidden="true"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">JavaScript is turned off, so the simulators, search and quizzes will not run — but every lesson, project and glossary term is still readable below and through the links on this page.</p></noscript>
+    
+<div class="proj-layout">
+  <article class="lesson">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/">Projects</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/type/lab/">Lab</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Decade Counter with 7-Segment Display</span></nav>
+    <div class="tags"><span class="plat lab">Lab</span></div>
+    <h1>Decade Counter with 7-Segment Display</h1>
+    <h2>How it works</h2>
+    <p>The 555 produces about 1 pulse per second. The 7490 counts pulses in binary-coded decimal (0000 to 1001, then back to 0000). The 7447 turns each 4-bit code into the right pattern of segments, pulling segment pins LOW to light them on a common-anode display.</p>
+      <div class="formula"><div class="formula-main">f = 1.44 ÷ ((R1 + 2·R2) × C)</div><div class="formula-cap">10 kΩ, 68 kΩ, 10 µF → about 1 Hz</div></div>
+    <div class="result-box"><span class="eyebrow">What success looks like</span><p>The display counts 0 to 9 once per second and repeats.</p></div>
+    <h2>Components and equipment</h2>
+    <p class="muted small">Tick items off as you collect them.</p>
+    <ul class="parts-list"><li><label><input type="checkbox" data-part="0" ><span>NE555 timer, R1 = 10 kΩ, R2 = 68 kΩ, C = 10 µF, 10 nF</span></label></li><li><label><input type="checkbox" data-part="1" ><span>7490 decade counter</span></label></li><li><label><input type="checkbox" data-part="2" ><span>7447 BCD-to-7-segment decoder</span></label></li><li><label><input type="checkbox" data-part="3" ><span>Common-anode 7-segment display</span></label></li><li><label><input type="checkbox" data-part="4" ><span>7 × 330 Ω resistors</span></label></li><li><label><input type="checkbox" data-part="5" ><span>5 V supply</span></label></li></ul>
+    <h2>Connections and procedure</h2>
+    <ol class="steps"><li><b>555 at 1 Hz</b>, as in the 555 flasher project: pin 8 and 4 → +5 V, pin 1 → GND, R1 from +5 V to pin 7, R2 from pin 7 to pin 6, pins 6 and 2 joined, 10 µF from pin 2 to GND, 10 nF from pin 5 to GND. Pin 3 is the clock.</li><li><b>7490</b>: pin 5 → +5 V, pin 10 → GND. Reset pins 2, 3, 6, 7 → GND (all resets inactive).</li><li>555 pin 3 → 7490 pin 14 (clock A). Join 7490 pin 12 (Q<sub>A</sub>) to pin 1 (clock B) for BCD counting.</li><li><b>7447</b>: pin 16 → +5 V, pin 8 → GND. Pins 3, 4, 5 (LT, BI/RBO, RBI) → +5 V.</li><li>7490 outputs to 7447 inputs: Q<sub>A</sub> pin 12 → A pin 7; Q<sub>B</sub> pin 9 → B pin 1; Q<sub>C</sub> pin 8 → C pin 2; Q<sub>D</sub> pin 11 → D pin 6.</li><li>7447 outputs through 330 Ω to the display: a = pin 13, b = 12, c = 11, d = 10, e = 9, f = 15, g = 14. Display common anode → +5 V.</li><li>Power up. The display should count 0 → 9 once per second and repeat.</li></ol>
+    <h2>What to measure and expect</h2><div class="table-wrap"><table><thead><tr><th>Clock pulses</th><th>Q<sub>D</sub> Q<sub>C</sub> Q<sub>B</sub> Q<sub>A</sub></th><th>Display</th></tr></thead><tbody><tr><td>0</td><td>0000</td><td>0</td></tr><tr><td>1</td><td>0001</td><td>1</td></tr><tr><td>2</td><td>0010</td><td>2</td></tr><tr><td>…</td><td>…</td><td>…</td></tr><tr><td>9</td><td>1001</td><td>9</td></tr><tr><td>10</td><td>0000</td><td>0</td></tr></tbody></table></div>
+    
+    
+    <h2>Troubleshooting</h2><dl class="fixes"><div><dt>Counts 0,1 only</dt><dd>QA (pin 12) must connect to clock B (pin 1).</dd></div><div><dt>Random segments</dt><dd>check the 7447-to-display wiring and that the display is common-anode.</dd></div><div><dt>Doesn't count</dt><dd>the reset pins 2 and 3 must be grounded.</dd></div></dl>
+    <div class="challenge"><span class="eyebrow">Take it further</span><p>Add a second 7490/7447/display stage clocked from the first stage's Q_D to count 00–99.</p></div>
+    <aside class="callout mistake"><div class="callout-title">Watch out</div><p>Double-check polarity (LEDs, electrolytic capacitors, diodes), connect all grounds together, and switch off the supply before changing connections.</p></aside>
+  </article>
+  <aside class="spec-card">
+    <h4>At a glance</h4>
+    <dl>
+      <div><dt>Category</dt><dd>Lab</dd></div>
+      <div><dt>Platform</dt><dd>ECE lab bench</dd></div>
+      <div><dt>Level</dt><dd><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</dd></div>
+      <div><dt>Time</dt><dd>1–2 lab sessions</dd></div>
+      <div><dt>Cost</dt><dd>₹200</dd></div>
+      <div><dt>Code</dt><dd>None</dd></div>
+    </dl>
+    <div class="learn"><span class="eyebrow">You'll learn</span><ul><li>BCD counting with the 7490</li><li>Decoding BCD to seven segments with the 7447</li><li>Generating a 1 Hz clock with a 555</li></ul></div>
+    <div class="learn"><span class="eyebrow">Read first</span><ul class="read-first"><li class=""><a href="../../learn/digital2/counters/"><span class="chk"></span>Counters and shift registers</a></li><li class=""><a href="../../learn/digital/sequential/"><span class="chk"></span>Memory, flip-flops & clocks</a></li><li class=""><a href="../../learn/analog/oscillators/"><span class="chk"></span>Oscillators: circuits that create signals</a></li></ul></div>
+  </aside>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="about">
+        <p class="f-title">Made by Mathews V Manoj</p>
+        <p class="role">Electronics &amp; Communication Engineering student · Muthoot Institute of Technology and Science (KTU), Kerala</p>
+        <p class="role">Open source under the MIT licence · <a href="https://github.com/MathewsV-Manoj/opencircuit-academy">Source, issues and contributions</a></p>
+      </div>
+      <div class="contact">
+        <p class="f-title">Get in touch</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+        <ul>
+          <li><span>Email</span><a href="mailto:mathewvmanoj8@gmail.com">mathewvmanoj8@gmail.com</a><button class="copy-txt" type="button" data-copy="mathewvmanoj8@gmail.com">Copy</button></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener">in/mathews-v-manoj</a></li>
+        </ul>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <p class="f-title">Site</p>
+        <a href="../../learn/">Course</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../certificate/">Certificate</a>
+        <a href="#" id="reset">Reset my progress</a>
+      </nav>
+    </div>
+    <div class="f-bottom">OpenCircuit Academy · Free and open source · © 2026 Mathews V Manoj</div>
+  </footer>
+
+  <script src="../../assets/js/core.js"></script>
+  <script src="../../assets/js/content/01-basics.js"></script>
+  <script src="../../assets/js/content/02-components.js"></script>
+  <script src="../../assets/js/content/03-circuits.js"></script>
+  <script src="../../assets/js/content/04-semiconductors.js"></script>
+  <script src="../../assets/js/content/05-digital.js"></script>
+  <script src="../../assets/js/content/06-arduino.js"></script>
+  <script src="../../assets/js/content/07-embedded.js"></script>
+  <script src="../../assets/js/content/08-vlsi.js"></script>
+  <script src="../../assets/js/content/09-boards.js"></script>
+  <script src="../../assets/js/content/10-analog.js"></script>
+  <script src="../../assets/js/content/11-digital-systems.js"></script>
+  <script src="../../assets/js/content/12-vlsi2.js"></script>
+  <script src="../../assets/js/content/13-comm.js"></script>
+  <script src="../../assets/js/content/14-dcomm.js"></script>
+  <script src="../../assets/js/content/15-wireless.js"></script>
+  <script src="../../assets/js/content/16-power.js"></script>
+  <script src="../../assets/js/content/17-industry.js"></script>
+  <script src="../../assets/js/content/tracks.js"></script>
+  <script src="../../assets/js/content/tracks-depth.js"></script>
+  <script src="../../assets/js/content/recaps.js"></script>
+  <script src="../../assets/js/content/recaps-more.js"></script>
+  <script src="../../assets/js/content/projects.js"></script>
+  <script src="../../assets/js/content/projects-more.js"></script>
+  <script src="../../assets/js/content/project-depth.js"></script>
+  <script src="../../assets/js/content/practice.js"></script>
+  <script src="../../assets/js/widgets.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

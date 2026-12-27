@@ -2,7 +2,8 @@
 
 Ready-to-use messages and one-time setup steps for promoting OpenCircuit Academy.
 
-Site: https://mathewsv-manoj.github.io/open-source-electronics-try-/
+Site: https://mathewsv-manoj.github.io/opencircuit-academy/
+Code: https://github.com/MathewsV-Manoj/opencircuit-academy
 
 ---
 
@@ -11,20 +12,18 @@ Site: https://mathewsv-manoj.github.io/open-source-electronics-try-/
 ### Repository details
 On the repo's main page, click the gear icon next to **About**:
 - **Description:** `Free interactive electronics course: basics to Arduino, ESP32, Raspberry Pi, embedded systems and VLSI.`
-- **Website:** `https://mathewsv-manoj.github.io/open-source-electronics-try-/`
+- **Website:** `https://mathewsv-manoj.github.io/opencircuit-academy/`
 - **Topics:** `electronics` `arduino` `esp32` `raspberry-pi` `embedded-systems` `vlsi` `education` `gate-exam` `iot` `learning`
 
-If you rename the repo again (for example to `opencircuit`), the site address changes too. Tell Claude so the links inside the site, the certificate and the preview image are updated.
+If you rename the repo or move to a custom domain, update `SITE_URL` in `tools/sandbox.mjs`, run `npm run build`, update the links in `README.md` and `docs/launch-kit.md`, and push. The certificate URL, preview image and canonical links are generated from that constant.
 
-### Visitor counter (GoatCounter, free, no cookies)
-1. Sign up at https://www.goatcounter.com/signup
-2. Use the code **`opencircuit`**, so your dashboard is at `opencircuit.goatcounter.com`. The site already sends visits there.
-3. If `opencircuit` is taken, choose another code and ask Claude to update it in `index.html`.
+### Analytics and privacy
+The site ships with **no analytics, cookies or third-party trackers**. That is a feature worth mentioning to learners. If you later add privacy-friendly analytics, make it optional and document it in the README; do not add trackers that load without consent.
 
-### Google Search Console
-1. Go to https://search.google.com/search-console and add the property **URL prefix**: `https://mathewsv-manoj.github.io/open-source-electronics-try-/`
-2. Choose the **HTML tag** method. Send the `<meta name="google-site-verification" …>` tag to Claude to add, then press **Verify**.
-3. Under **Sitemaps**, submit `sitemap.xml`.
+### Search engines
+1. Go to https://search.google.com/search-console and add the property **URL prefix**: `https://mathewsv-manoj.github.io/opencircuit-academy/`
+2. Choose the **HTML tag** method, add the `<meta name="google-site-verification" …>` tag to `tools/shell.html`, run `npm run build`, and press **Verify**.
+3. Under **Sitemaps**, submit `sitemap.xml` (it now lists every lesson, module, branch, quiz and project page — more than 160 URLs).
 
 ### Check the link preview
 Paste the site link into https://www.linkedin.com/post-inspector/ to check the preview image. LinkedIn caches previews, so this also refreshes it.
@@ -39,15 +38,16 @@ Attach a 30–45 second screen recording: the home page, a simulator being used 
 >
 > So I built **OpenCircuit Academy**, a free course that explains electronics the way I wish it had been explained to me:
 >
-> ⚡ 9 modules, from "what is voltage?" to Arduino, ESP32, Raspberry Pi, embedded systems and VLSI
-> 🎛️ 18 simulators you can play with right in the browser
-> 🛠️ 23 projects with parts lists, wiring and code, from a 555 flasher to face detection on a Raspberry Pi
+> ⚡ 17 modules and 74 lessons, from "what is voltage?" to Arduino, ESP32, Raspberry Pi, embedded systems and VLSI
+> 🎛️ 22 simulators you can play with right in the browser
+> 🛠️ 43 projects with parts lists, wiring and code, from a 555 flasher to face detection on a Raspberry Pi
+> ✏️ 148 worked practice problems, 233 quiz questions and a mixed practice test
 > 🎓 Notes linking every topic to the GATE ECE syllabus
 > 📜 A free certificate at the end
 >
-> No sign-up, no ads, completely free and open source.
+> No sign-up, no ads, no trackers, completely free and open source. Lessons even work offline once you've opened the site.
 >
-> 👉 https://mathewsv-manoj.github.io/open-source-electronics-try-/
+> 👉 https://mathewsv-manoj.github.io/opencircuit-academy/
 >
 > I'd love feedback, especially from juniors just starting out. And if it helps you, share it with someone who needs it.
 >
@@ -59,8 +59,8 @@ Tag: Muthoot Institute of Technology and Science, IEEE Kerala Section, and your 
 
 ## 3. WhatsApp message (class and college groups)
 
-> Hi all! I built a free electronics course website: basics → Arduino → ESP32 → Raspberry Pi → embedded → VLSI, with simulators, 23 projects and a certificate at the end. It's useful for KTU subjects and GATE too.
-> https://mathewsv-manoj.github.io/open-source-electronics-try-/
+> Hi all! I built a free electronics course website: basics → Arduino → ESP32 → Raspberry Pi → embedded → VLSI, with 22 simulators, 43 projects and a certificate at the end. It's useful for KTU subjects and GATE too.
+> https://mathewsv-manoj.github.io/opencircuit-academy/
 > Feedback welcome 🙂
 
 ---
@@ -69,9 +69,9 @@ Tag: Muthoot Institute of Technology and Science, IEEE Kerala Section, and your 
 
 > Dear Sir/Madam,
 >
-> I have built a free, open-source electronics learning website for students: https://mathewsv-manoj.github.io/open-source-electronics-try-/
+> I have built a free, open-source electronics learning website for students: https://mathewsv-manoj.github.io/opencircuit-academy/
 >
-> It covers circuit basics, semiconductors, digital electronics, Arduino, embedded systems, ESP32/Raspberry Pi and an introduction to VLSI, with interactive simulators, quizzes and 23 hands-on projects. I would be grateful if you could review it, and if you find it useful, recommend it to first- and second-year students. I would also be happy to conduct a free hands-on Arduino workshop using it.
+> It covers circuit basics, semiconductors, digital electronics, Arduino, embedded systems, ESP32/Raspberry Pi and an introduction to VLSI, with 22 interactive simulators, quizzes and 43 hands-on projects. I would be grateful if you could review it, and if you find it useful, recommend it to first- and second-year students. I would also be happy to conduct a free hands-on Arduino workshop using it.
 >
 > Regards,
 > Mathews V Manoj, second-year ECE
@@ -84,10 +84,10 @@ Read each community's self-promotion rules first. Post as a request for feedback
 
 **Title:** I'm an ECE student and built a free interactive electronics course with in-browser simulators. Feedback welcome
 
-> It goes from voltage/current basics through transistors, logic, Arduino, registers/interrupts/UART-I²C-SPI, ESP32 and Raspberry Pi, to an intro to CMOS and Verilog. There are 18 small simulators (logic gates, PWM, ADC, UART frame, CMOS inverter…) and 23 projects with code. It's static HTML/JS, open source, with no sign-up.
+> It goes from voltage/current basics through transistors, logic, Arduino, registers/interrupts/UART-I²C-SPI, ESP32 and Raspberry Pi, to an intro to CMOS and Verilog. There are 22 small simulators (logic gates, PWM, ADC, UART frame, CMOS inverter…), 148 worked practice problems and 43 projects with code. It's static HTML/JS, open source, with no sign-up or tracking.
 >
-> Site: https://mathewsv-manoj.github.io/open-source-electronics-try-/
-> Code: https://github.com/MathewsV-Manoj/open-source-electronics-try-
+> Site: https://mathewsv-manoj.github.io/opencircuit-academy/
+> Code: https://github.com/MathewsV-Manoj/opencircuit-academy
 >
 > I'd especially like to hear where the explanations are unclear or wrong.
 
@@ -96,7 +96,7 @@ Read each community's self-promotion rules first. Post as a request for feedback
 ## 6. Hacker News
 
 **Title:** `Show HN: OpenCircuit – a free interactive electronics course with in-browser simulators`
-**URL:** the site link. Then add a first comment explaining why you built it and asking for feedback.
+**URL:** the site link. Then add a first comment explaining why you built it, that the material was drafted with AI assistance and reviewed by hand (see `docs/ai-use.md`), and asking for feedback. Being upfront about AI assistance is better than being asked in the thread.
 
 ---
 
@@ -107,6 +107,6 @@ Read each community's self-promotion rules first. Post as a request for feedback
 | 1 | Set up section 1. LinkedIn launch post. WhatsApp groups. Message faculty and IEEE/IEDC. |
 | 2 | Two short videos (Reels/Shorts) of simulators: logic gates, PWM. One LinkedIn post: "Ohm's law explained with a water tank". |
 | 3 | Reddit posts (one community per day). Plan a free Arduino workshop at MITS. |
-| 4 | Show HN. LinkedIn post sharing what you learned and the first visitor numbers from GoatCounter. |
+| 4 | Show HN. LinkedIn post sharing what you learned and one improvement made from feedback. |
 
-After that: one LinkedIn post a week, taken from a lesson. There are 42 lessons of ready-made material.
+After that: one LinkedIn post a week, taken from a lesson. There are 74 lessons of ready-made material.

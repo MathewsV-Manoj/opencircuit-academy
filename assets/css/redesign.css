@@ -200,3 +200,15 @@ body { font-size: 16px; line-height: 1.65; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Progress backup tools, mixed practice test, and pre-hydration simulator note */
+.progress-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .85rem; }
+.progress-tools label.btn { cursor: pointer; }
+.progress-tools #p-msg { margin-left: .15rem; }
+.exam-src { display: block; margin-top: .3rem; font: 500 .75rem var(--font); letter-spacing: .02em; color: var(--muted); }
+.widget .static-note { margin: .6rem 0; }
+
+/* Static (pre-JS) fallbacks: an empty widget slot explains itself until the
+   simulator mounts, and the lesson TOC stays hidden until it is populated. */
+.widget:empty::before { content: "Interactive simulator — turn on JavaScript to use it."; display: block; padding: 1rem; color: var(--muted); font-size: .9rem; }
+.toc:has(#toc-links:empty) { display: none; }

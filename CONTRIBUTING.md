@@ -22,27 +22,37 @@ If you are new to GitHub, documentation fixes and carefully checked quiz questio
 
 ## Local setup
 
-This is a static website with no build step:
+The site has no runtime dependencies and needs no `npm install`. You only need Git and Node.js 18 or newer (for the static-page generator and tests):
 
 ```bash
-git clone https://github.com/MathewsV-Manoj/open-source-electronics-try-.git
-cd open-source-electronics-try-
-python3 -m http.server 8000
+git clone https://github.com/MathewsV-Manoj/opencircuit-academy.git
+cd opencircuit-academy
+npm run build   # regenerate static lesson/project pages and sitemap.xml
+npm run serve   # preview at http://localhost:8000/
+npm test        # rebuild and run the content, link and PWA checks
 ```
 
-Open http://localhost:8000.
+The generated HTML pages are committed because GitHub Pages serves this branch directly. **Do not edit generated files by hand.** After changing content, run `npm run build` and commit the regenerated pages along with your source change. The CI workflow checks that generated pages are up to date and that all tests pass.
 
 ## Where to make changes
 
 - Lessons and quizzes: `assets/js/content/`
 - Simulators: `assets/js/widgets.js`
 - Shared markup helpers: `assets/js/core.js`
-- Projects: `assets/js/content/projects.js` and `projects-more.js`
+- Projects: `assets/js/content/projects.js`, `projects-more.js` and `project-depth.js`
 - Branch structure: `assets/js/content/tracks.js` and `tracks-depth.js`
-- Curriculum guide: `docs/electronics-syllabus.md`
+- Practice problems and recaps: `assets/js/content/practice.js`, `recaps.js` and `recaps-more.js`
+- Page shell, metadata and scripts list: `tools/shell.html`
+- Routing, progress, quiz and exam logic: `assets/js/app.js`
+- Site generator and tests: `tools/build.mjs`, `tools/test.mjs`
+- Curriculum guide and policies: `docs/`
 - Main documentation: `README.md`
 
-Follow the existing content structure and helper functions rather than introducing a new framework or dependency for a small change.
+Follow the existing content structure and helper functions rather than introducing a new framework or dependency for a small change. Generated directories (`learn/`, `projects/`, `track/`, `quiz/`, `glossary/`, `certificate/`, `exam/`) and the root `index.html`, `404.html`, `sitemap.xml` and `robots.txt` are produced by `npm run build`.
+
+## AI-assisted contributions
+
+AI assistants may be used as drafting tools, but you are responsible for the result. Disclose substantive AI assistance in your pull request, verify facts and calculations, check licensing, and do not submit unreviewed bulk output. Read [docs/ai-use.md](docs/ai-use.md) before contributing AI-assisted material.
 
 ## Quality checklist for educational content
 
@@ -73,10 +83,11 @@ For numerical answers, independently verify calculations. For code, state the ta
 
 1. Fork the repository and create a descriptive branch.
 2. Make a focused change with clear filenames and comments where needed.
-3. Run the site locally and test the affected pages and interactions.
-4. Check browser console errors and verify mobile layout when relevant.
-5. Update documentation if the change affects the course structure or setup.
-6. Open a pull request describing the problem, solution, files changed and tests performed. Include screenshots for visual changes.
+3. If you changed content, routes or the page shell, run `npm run build` and commit the regenerated pages.
+4. Run the site locally with `npm run serve` and test the affected pages and interactions.
+5. Run `npm test` and check the browser console and mobile layout where relevant.
+6. Update documentation if the change affects the course structure or setup.
+7. Open a pull request describing the problem, solution, files changed, tests performed and any substantive AI assistance. Include screenshots for visual changes.
 
 A maintainer may request changes or clarification before merging. Please be respectful in review discussions.
 

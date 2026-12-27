@@ -1,0 +1,160 @@
+<!-- Generated from tools/shell.html by tools/build.mjs. Do not edit directly. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zener Diode Voltage Regulator · OpenCircuit Academy</title>
+  <meta name="description" content="A Zener diode is designed to conduct in reverse at a fixed breakdown voltage V Z . Once in breakdown, its voltage barely changes even as its current…">
+  <meta name="author" content="Mathews V Manoj">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mathewsv-manoj.github.io/opencircuit-academy/projects/lab-zener/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenCircuit Academy">
+  <meta property="og:title" content="Zener Diode Voltage Regulator · OpenCircuit Academy">
+  <meta property="og:description" content="A Zener diode is designed to conduct in reverse at a fixed breakdown voltage V Z . Once in breakdown, its voltage barely changes even as its current…">
+  <meta property="og:url" content="https://mathewsv-manoj.github.io/opencircuit-academy/projects/lab-zener/">
+  <meta property="og:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCircuit Academy: a free electronics course by Mathews V Manoj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zener Diode Voltage Regulator · OpenCircuit Academy">
+  <meta name="twitter:description" content="A Zener diode is designed to conduct in reverse at a fixed breakdown voltage V Z . Once in breakdown, its voltage barely changes even as its current…">
+  <meta name="twitter:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M4 50h18l8-22 12 44 12-44 12 44 8-22h22' fill='none' stroke='%23b8561b' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="readbar" class="readbar" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="logo" href="../../"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 3 10 3-10 3 10 2-5h5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Open<b>Circuit</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../learn/" data-r="/learn">Learn</a>
+      <a href="../../projects/" data-r="/projects">Projects</a>
+      <a href="../../glossary/" data-r="/glossary">Glossary</a>
+      <a href="../../certificate/" data-r="/certificate">Certificate</a>
+    </nav>
+    <div class="search-wrap" id="search-wrap">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, projects, terms" aria-label="Search the course" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="q-res" class="q-res" role="listbox" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a id="ring" class="ring" href="../../learn/" aria-label="Course progress"><span>0%</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="map-scrim" aria-hidden="true"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">JavaScript is turned off, so the simulators, search and quizzes will not run — but every lesson, project and glossary term is still readable below and through the links on this page.</p></noscript>
+    
+<div class="proj-layout">
+  <article class="lesson">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/">Projects</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/type/lab/">Lab</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Zener Diode Voltage Regulator</span></nav>
+    <div class="tags"><span class="plat lab">Lab</span></div>
+    <h1>Zener Diode Voltage Regulator</h1>
+    <h2>How it works</h2>
+    <p>A Zener diode is designed to conduct in reverse at a fixed <b>breakdown voltage</b> V<sub>Z</sub>. Once in breakdown, its voltage barely changes even as its current varies. A series resistor absorbs the difference between the input and V<sub>Z</sub>, so the load sees a steady voltage.</p>
+      <div class="formula"><div class="formula-main">R<sub>S</sub> = (V<sub>in</sub> − V<sub>Z</sub>) ÷ (I<sub>Z</sub> + I<sub>L</sub>)</div><div class="formula-cap">12 V in, 5.1 V out, 330 Ω → about 21 mA shared between Zener and load</div></div>
+    <div class="result-box"><span class="eyebrow">What success looks like</span><p>The output follows the input up to about 5 V, then stays near 5.1 V as the input rises further.</p></div>
+    <h2>Components and equipment</h2>
+    <p class="muted small">Tick items off as you collect them.</p>
+    <ul class="parts-list"><li><label><input type="checkbox" data-part="0" ><span>1N4733A Zener diode (5.1 V, 1 W)</span></label></li><li><label><input type="checkbox" data-part="1" ><span>Series resistor RS = 330 Ω (½ W)</span></label></li><li><label><input type="checkbox" data-part="2" ><span>Load: 1 kΩ fixed + 10 kΩ potentiometer, or a decade resistance box</span></label></li><li><label><input type="checkbox" data-part="3" ><span>Variable DC power supply 0–15 V</span></label></li><li><label><input type="checkbox" data-part="4" ><span>2 digital multimeters</span></label></li></ul>
+    <h2>Connections and procedure</h2>
+    <ol class="steps"><li>Supply + → RS (330 Ω) → node X.</li><li>Zener from node X to ground, <b>cathode (band) to node X</b> — it must be reverse-biased.</li><li>Load resistor from node X to ground. Voltmeter across the load; ammeter in series with the load.</li><li><b>Line regulation:</b> with RL = 1 kΩ, raise V<sub>in</sub> from 0 to 15 V in 1 V steps and record V<sub>out</sub>.</li><li><b>Load regulation:</b> fix V<sub>in</sub> = 12 V, vary RL from 10 kΩ down to about 300 Ω, recording V<sub>out</sub> and I<sub>L</sub>.</li></ol>
+    <h2>What to measure and expect</h2><p>Expect V<sub>out</sub> to follow V<sub>in</sub> up to about 5 V, then stay near 5.1 V however high V<sub>in</sub> goes. With a very small RL, the load takes all the current, the Zener drops out of breakdown and V<sub>out</sub> falls.</p>
+      <div class="formula"><div class="formula-main">% Load regulation = (V<sub>NL</sub> − V<sub>FL</sub>) ÷ V<sub>FL</sub> × 100</div></div>
+    
+    
+    <h2>Troubleshooting</h2><dl class="fixes"><div><dt>Output stuck at 0.7 V</dt><dd>the Zener is forward-biased — reverse it (band to the positive node).</dd></div><div><dt>Output falls under load</dt><dd>RL is too small for the current available through RS.</dd></div><div><dt>Zener gets hot</dt><dd>reduce the input or increase RS.</dd></div></dl>
+    <div class="challenge"><span class="eyebrow">Take it further</span><p>Work out the smallest load resistance this circuit can regulate at V_in = 12 V, then confirm it experimentally.</p></div>
+    <aside class="callout mistake"><div class="callout-title">Watch out</div><p>Double-check polarity (LEDs, electrolytic capacitors, diodes), connect all grounds together, and switch off the supply before changing connections.</p></aside>
+  </article>
+  <aside class="spec-card">
+    <h4>At a glance</h4>
+    <dl>
+      <div><dt>Category</dt><dd>Lab</dd></div>
+      <div><dt>Platform</dt><dd>ECE lab bench</dd></div>
+      <div><dt>Level</dt><dd><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</dd></div>
+      <div><dt>Time</dt><dd>1 lab session</dd></div>
+      <div><dt>Cost</dt><dd>₹40 + lab equipment</dd></div>
+      <div><dt>Code</dt><dd>None</dd></div>
+    </dl>
+    <div class="learn"><span class="eyebrow">You'll learn</span><ul><li>Reverse breakdown in a Zener diode</li><li>Line regulation and load regulation</li><li>Choosing the series resistor</li></ul></div>
+    <div class="learn"><span class="eyebrow">Read first</span><ul class="read-first"><li class=""><a href="../../learn/analog/psu/"><span class="chk"></span>From wall socket to 5 V: the power supply</a></li><li class=""><a href="../../learn/components/diodes/"><span class="chk"></span>Diodes & LEDs: one-way streets</a></li><li class=""><a href="../../learn/basics/ohm/"><span class="chk"></span>Ohm's law & power</a></li></ul></div>
+  </aside>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="about">
+        <p class="f-title">Made by Mathews V Manoj</p>
+        <p class="role">Electronics &amp; Communication Engineering student · Muthoot Institute of Technology and Science (KTU), Kerala</p>
+        <p class="role">Open source under the MIT licence · <a href="https://github.com/MathewsV-Manoj/opencircuit-academy">Source, issues and contributions</a></p>
+      </div>
+      <div class="contact">
+        <p class="f-title">Get in touch</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+        <ul>
+          <li><span>Email</span><a href="mailto:mathewvmanoj8@gmail.com">mathewvmanoj8@gmail.com</a><button class="copy-txt" type="button" data-copy="mathewvmanoj8@gmail.com">Copy</button></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener">in/mathews-v-manoj</a></li>
+        </ul>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <p class="f-title">Site</p>
+        <a href="../../learn/">Course</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../certificate/">Certificate</a>
+        <a href="#" id="reset">Reset my progress</a>
+      </nav>
+    </div>
+    <div class="f-bottom">OpenCircuit Academy · Free and open source · © 2026 Mathews V Manoj</div>
+  </footer>
+
+  <script src="../../assets/js/core.js"></script>
+  <script src="../../assets/js/content/01-basics.js"></script>
+  <script src="../../assets/js/content/02-components.js"></script>
+  <script src="../../assets/js/content/03-circuits.js"></script>
+  <script src="../../assets/js/content/04-semiconductors.js"></script>
+  <script src="../../assets/js/content/05-digital.js"></script>
+  <script src="../../assets/js/content/06-arduino.js"></script>
+  <script src="../../assets/js/content/07-embedded.js"></script>
+  <script src="../../assets/js/content/08-vlsi.js"></script>
+  <script src="../../assets/js/content/09-boards.js"></script>
+  <script src="../../assets/js/content/10-analog.js"></script>
+  <script src="../../assets/js/content/11-digital-systems.js"></script>
+  <script src="../../assets/js/content/12-vlsi2.js"></script>
+  <script src="../../assets/js/content/13-comm.js"></script>
+  <script src="../../assets/js/content/14-dcomm.js"></script>
+  <script src="../../assets/js/content/15-wireless.js"></script>
+  <script src="../../assets/js/content/16-power.js"></script>
+  <script src="../../assets/js/content/17-industry.js"></script>
+  <script src="../../assets/js/content/tracks.js"></script>
+  <script src="../../assets/js/content/tracks-depth.js"></script>
+  <script src="../../assets/js/content/recaps.js"></script>
+  <script src="../../assets/js/content/recaps-more.js"></script>
+  <script src="../../assets/js/content/projects.js"></script>
+  <script src="../../assets/js/content/projects-more.js"></script>
+  <script src="../../assets/js/content/project-depth.js"></script>
+  <script src="../../assets/js/content/practice.js"></script>
+  <script src="../../assets/js/widgets.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

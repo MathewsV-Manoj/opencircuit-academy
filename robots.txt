@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mathewsv-manoj.github.io/opencircuit-academy/sitemap.xml

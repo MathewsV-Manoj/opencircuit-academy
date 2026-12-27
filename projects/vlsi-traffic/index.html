@@ -1,0 +1,209 @@
+<!-- Generated from tools/shell.html by tools/build.mjs. Do not edit directly. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Light Controller (FSM) · OpenCircuit Academy</title>
+  <meta name="description" content="This is the Module 5 state diagram turned into hardware. A state register holds RED, GREEN or YELLOW; a counter measures how long we've been in the…">
+  <meta name="author" content="Mathews V Manoj">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mathewsv-manoj.github.io/opencircuit-academy/projects/vlsi-traffic/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenCircuit Academy">
+  <meta property="og:title" content="Traffic Light Controller (FSM) · OpenCircuit Academy">
+  <meta property="og:description" content="This is the Module 5 state diagram turned into hardware. A state register holds RED, GREEN or YELLOW; a counter measures how long we've been in the…">
+  <meta property="og:url" content="https://mathewsv-manoj.github.io/opencircuit-academy/projects/vlsi-traffic/">
+  <meta property="og:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCircuit Academy: a free electronics course by Mathews V Manoj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Traffic Light Controller (FSM) · OpenCircuit Academy">
+  <meta name="twitter:description" content="This is the Module 5 state diagram turned into hardware. A state register holds RED, GREEN or YELLOW; a counter measures how long we've been in the…">
+  <meta name="twitter:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M4 50h18l8-22 12 44 12-44 12 44 8-22h22' fill='none' stroke='%23b8561b' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="readbar" class="readbar" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="logo" href="../../"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 3 10 3-10 3 10 2-5h5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Open<b>Circuit</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../learn/" data-r="/learn">Learn</a>
+      <a href="../../projects/" data-r="/projects">Projects</a>
+      <a href="../../glossary/" data-r="/glossary">Glossary</a>
+      <a href="../../certificate/" data-r="/certificate">Certificate</a>
+    </nav>
+    <div class="search-wrap" id="search-wrap">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, projects, terms" aria-label="Search the course" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="q-res" class="q-res" role="listbox" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a id="ring" class="ring" href="../../learn/" aria-label="Course progress"><span>0%</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="map-scrim" aria-hidden="true"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">JavaScript is turned off, so the simulators, search and quizzes will not run — but every lesson, project and glossary term is still readable below and through the links on this page.</p></noscript>
+    
+<div class="proj-layout">
+  <article class="lesson">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/">Projects</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/type/vlsi/">VLSI</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Traffic Light Controller (FSM)</span></nav>
+    <div class="tags"><span class="plat verilog">Verilog</span><span class="cat-tag">VLSI</span></div>
+    <h1>Traffic Light Controller (FSM)</h1>
+    <h2>How it works</h2>
+    <p>This is the Module 5 state diagram turned into hardware. A state register holds RED, GREEN or YELLOW; a counter measures how long we've been in the current state; when it reaches the limit, the FSM moves to the next state. The outputs depend only on the state, making it a <b>Moore</b> machine.</p>
+    <div class="result-box"><span class="eyebrow">What success looks like</span><p>The monitor shows R → G → Y → R with the chosen durations, and no 'invalid light combination' messages.</p></div>
+    <h2>You'll need</h2>
+    <p class="muted small">Tick items off as you collect them.</p>
+    <ul class="parts-list"><li><label><input type="checkbox" data-part="0" ><span>A web browser (EDA Playground) — optional FPGA board with 3 LEDs</span></label></li></ul>
+    <h2>How to run it</h2>
+    <ol class="steps"><li>Open <b>edaplayground.com</b> and log in (free).</li><li>Paste the design into the right-hand <b>design.sv</b> pane and the testbench into the left-hand <b>testbench.sv</b> pane.</li><li>Under <i>Tools &amp; Simulators</i>, choose <b>Icarus Verilog</b>. Tick <b>Open EPWave after run</b> to see waveforms.</li><li>Click <b>Run</b> and read the PASS/FAIL messages in the log.</li><li>Offline alternative: <code>iverilog -o sim design.v tb.v &amp;&amp; vvp sim</code>, then <code>gtkwave *.vcd</code>.</li><li>On an FPGA: set the parameters for your clock (e.g. RED_T = 10 × 50,000,000 for 10 s at 50 MHz, and widen <code>count</code> to 32 bits), then map red, yellow and green to LED pins in the board's constraints file.</li></ol>
+    
+    <h2>Code</h2>
+    <h3>design.sv</h3><div class="code"><div class="code-head"><span>verilog</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c-kw">module</span> traffic_light #(
+  parameter RED_T = <span class="c-num">10</span>, GREEN_T = <span class="c-num">8</span>, YELLOW_T = <span class="c-num">3</span>   <span class="c-com">// durations in clock ticks</span>
+)(
+  <span class="c-kw">input</span>  <span class="c-kw">wire</span> clk, rst_n,
+  <span class="c-kw">output</span> <span class="c-kw">reg</span>  red, yellow, green
+);
+  localparam S_RED = <span class="c-num">2</span><span class="c-str">'d0, S_GREEN = 2'</span>d1, S_YELLOW = <span class="c-num">2</span>'d2;
+  <span class="c-kw">reg</span> [<span class="c-num">1</span>:<span class="c-num">0</span>] state;
+  <span class="c-kw">reg</span> [<span class="c-num">7</span>:<span class="c-num">0</span>] count;
+
+  <span class="c-kw">always</span> @(<span class="c-kw">posedge</span> clk or <span class="c-kw">negedge</span> rst_n) <span class="c-kw">begin</span>
+    <span class="c-kw">if</span> (!rst_n) <span class="c-kw">begin</span>
+      state &lt;= S_RED;
+      count &lt;= <span class="c-num">0</span>;
+    <span class="c-kw">end</span> <span class="c-kw">else</span> <span class="c-kw">begin</span>
+      count &lt;= count + <span class="c-num">1</span>;
+      case (state)
+        S_RED:    <span class="c-kw">if</span> (count == RED_T - <span class="c-num">1</span>)    <span class="c-kw">begin</span> state &lt;= S_GREEN;  count &lt;= <span class="c-num">0</span>; <span class="c-kw">end</span>
+        S_GREEN:  <span class="c-kw">if</span> (count == GREEN_T - <span class="c-num">1</span>)  <span class="c-kw">begin</span> state &lt;= S_YELLOW; count &lt;= <span class="c-num">0</span>; <span class="c-kw">end</span>
+        S_YELLOW: <span class="c-kw">if</span> (count == YELLOW_T - <span class="c-num">1</span>) <span class="c-kw">begin</span> state &lt;= S_RED;    count &lt;= <span class="c-num">0</span>; <span class="c-kw">end</span>
+        default:  <span class="c-kw">begin</span> state &lt;= S_RED; count &lt;= <span class="c-num">0</span>; <span class="c-kw">end</span>
+      endcase
+    <span class="c-kw">end</span>
+  <span class="c-kw">end</span>
+
+  <span class="c-com">// Moore outputs: depend on the state only</span>
+  <span class="c-kw">always</span> @(*) <span class="c-kw">begin</span>
+    red    = (state == S_RED);
+    yellow = (state == S_YELLOW);
+    green  = (state == S_GREEN);
+  <span class="c-kw">end</span>
+<span class="c-kw">endmodule</span></code></pre></div><h3>testbench.sv</h3><div class="code"><div class="code-head"><span>verilog</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c-kw">module</span> tb;
+  <span class="c-kw">reg</span> clk = <span class="c-num">0</span>, rst_n = <span class="c-num">0</span>;
+  <span class="c-kw">wire</span> red, yellow, green;
+
+  traffic_light #(.RED_T(<span class="c-num">10</span>), .GREEN_T(<span class="c-num">8</span>), .YELLOW_T(<span class="c-num">3</span>)) dut (
+    .clk(clk), .rst_n(rst_n), .red(red), .yellow(yellow), .green(green));
+
+  <span class="c-kw">always</span> #<span class="c-num">5</span> clk = ~clk;            <span class="c-com">// 10 time-unit clock period</span>
+
+  <span class="c-kw">initial</span> <span class="c-kw">begin</span>
+    $dumpfile(<span class="c-str">"traffic.vcd"</span>);
+    $dumpvars(<span class="c-num">0</span>, tb);
+    $monitor(<span class="c-str">"t=%0t  R=%b Y=%b G=%b"</span>, $time, red, yellow, green);
+    #<span class="c-num">12</span> rst_n = <span class="c-num">1</span>;
+    #<span class="c-num">500</span> $finish;                  <span class="c-com">// about two full cycles</span>
+  <span class="c-kw">end</span>
+
+  <span class="c-com">// Safety check: never more than one light on at once</span>
+  <span class="c-kw">always</span> @(<span class="c-kw">posedge</span> clk)
+    <span class="c-kw">if</span> (red + yellow + green != <span class="c-num">1</span>) $display(<span class="c-str">"FAIL at t=%0t: invalid light combination"</span>, $time);
+<span class="c-kw">endmodule</span></code></pre></div>
+    <h2>Troubleshooting</h2><dl class="fixes"><div><dt>Stuck in RED</dt><dd>check the counter comparison uses RED_T − 1.</dd></div><div><dt>Two lights on</dt><dd>outputs must depend only on the state (Moore).</dd></div><div><dt>Nothing happens</dt><dd>the reset must be released (rst_n = 1).</dd></div></dl>
+    <div class="challenge"><span class="eyebrow">Take it further</span><p>Add a pedestrian request input that shortens GREEN, and a second set of lights for the crossing road.</p></div>
+    <aside class="callout mistake"><div class="callout-title">Watch out</div><p>Double-check polarity (LEDs, electrolytic capacitors, diodes), connect all grounds together, and read the simulator log for PASS or FAIL before trusting the waveform.</p></aside>
+  </article>
+  <aside class="spec-card">
+    <h4>At a glance</h4>
+    <dl>
+      <div><dt>Category</dt><dd>VLSI</dd></div>
+      <div><dt>Platform</dt><dd>Verilog (EDA Playground or FPGA)</dd></div>
+      <div><dt>Level</dt><dd><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</dd></div>
+      <div><dt>Time</dt><dd>1–2 hours</dd></div>
+      <div><dt>Cost</dt><dd>Free</dd></div>
+      <div><dt>Code</dt><dd>Verilog</dd></div>
+    </dl>
+    <div class="learn"><span class="eyebrow">You'll learn</span><ul><li>Writing a Moore state machine</li><li>Parameterised timing</li><li>Reading waveforms in EPWave or GTKWave</li></ul></div>
+    <div class="learn"><span class="eyebrow">Read first</span><ul class="read-first"><li class=""><a href="../../learn/digital2/fsm/"><span class="chk"></span>Finite state machines</a></li><li class=""><a href="../../learn/vlsi2/rtl/"><span class="chk"></span>Writing good RTL</a></li><li class=""><a href="../../learn/vlsi/verilog/"><span class="chk"></span>Your first Verilog</a></li></ul></div>
+  </aside>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="about">
+        <p class="f-title">Made by Mathews V Manoj</p>
+        <p class="role">Electronics &amp; Communication Engineering student · Muthoot Institute of Technology and Science (KTU), Kerala</p>
+        <p class="role">Open source under the MIT licence · <a href="https://github.com/MathewsV-Manoj/opencircuit-academy">Source, issues and contributions</a></p>
+      </div>
+      <div class="contact">
+        <p class="f-title">Get in touch</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+        <ul>
+          <li><span>Email</span><a href="mailto:mathewvmanoj8@gmail.com">mathewvmanoj8@gmail.com</a><button class="copy-txt" type="button" data-copy="mathewvmanoj8@gmail.com">Copy</button></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener">in/mathews-v-manoj</a></li>
+        </ul>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <p class="f-title">Site</p>
+        <a href="../../learn/">Course</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../certificate/">Certificate</a>
+        <a href="#" id="reset">Reset my progress</a>
+      </nav>
+    </div>
+    <div class="f-bottom">OpenCircuit Academy · Free and open source · © 2026 Mathews V Manoj</div>
+  </footer>
+
+  <script src="../../assets/js/core.js"></script>
+  <script src="../../assets/js/content/01-basics.js"></script>
+  <script src="../../assets/js/content/02-components.js"></script>
+  <script src="../../assets/js/content/03-circuits.js"></script>
+  <script src="../../assets/js/content/04-semiconductors.js"></script>
+  <script src="../../assets/js/content/05-digital.js"></script>
+  <script src="../../assets/js/content/06-arduino.js"></script>
+  <script src="../../assets/js/content/07-embedded.js"></script>
+  <script src="../../assets/js/content/08-vlsi.js"></script>
+  <script src="../../assets/js/content/09-boards.js"></script>
+  <script src="../../assets/js/content/10-analog.js"></script>
+  <script src="../../assets/js/content/11-digital-systems.js"></script>
+  <script src="../../assets/js/content/12-vlsi2.js"></script>
+  <script src="../../assets/js/content/13-comm.js"></script>
+  <script src="../../assets/js/content/14-dcomm.js"></script>
+  <script src="../../assets/js/content/15-wireless.js"></script>
+  <script src="../../assets/js/content/16-power.js"></script>
+  <script src="../../assets/js/content/17-industry.js"></script>
+  <script src="../../assets/js/content/tracks.js"></script>
+  <script src="../../assets/js/content/tracks-depth.js"></script>
+  <script src="../../assets/js/content/recaps.js"></script>
+  <script src="../../assets/js/content/recaps-more.js"></script>
+  <script src="../../assets/js/content/projects.js"></script>
+  <script src="../../assets/js/content/projects-more.js"></script>
+  <script src="../../assets/js/content/project-depth.js"></script>
+  <script src="../../assets/js/content/practice.js"></script>
+  <script src="../../assets/js/widgets.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>

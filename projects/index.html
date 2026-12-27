@@ -1,0 +1,401 @@
+<!-- Generated from tools/shell.html by tools/build.mjs. Do not edit directly. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · OpenCircuit Academy</title>
+  <meta name="description" content="Hands-on electronics projects with parts lists, wiring, code and lab procedures: Arduino, ESP32, Raspberry Pi Pico and Raspberry Pi, Verilog VLSI designs, Python/SPICE simulations and bench labs. 43 builds in total.">
+  <meta name="author" content="Mathews V Manoj">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mathewsv-manoj.github.io/opencircuit-academy/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenCircuit Academy">
+  <meta property="og:title" content="Projects · OpenCircuit Academy">
+  <meta property="og:description" content="Hands-on electronics projects with parts lists, wiring, code and lab procedures: Arduino, ESP32, Raspberry Pi Pico and Raspberry Pi, Verilog VLSI designs, Python/SPICE simulations and bench labs. 43 builds in total.">
+  <meta property="og:url" content="https://mathewsv-manoj.github.io/opencircuit-academy/projects/">
+  <meta property="og:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCircuit Academy: a free electronics course by Mathews V Manoj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projects · OpenCircuit Academy">
+  <meta name="twitter:description" content="Hands-on electronics projects with parts lists, wiring, code and lab procedures: Arduino, ESP32, Raspberry Pi Pico and Raspberry Pi, Verilog VLSI designs, Python/SPICE simulations and bench labs. 43 builds in total.">
+  <meta name="twitter:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M4 50h18l8-22 12 44 12-44 12 44 8-22h22' fill='none' stroke='%23b8561b' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="readbar" class="readbar" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="logo" href="../"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 3 10 3-10 3 10 2-5h5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Open<b>Circuit</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../learn/" data-r="/learn">Learn</a>
+      <a href="../projects/" data-r="/projects">Projects</a>
+      <a href="../glossary/" data-r="/glossary">Glossary</a>
+      <a href="../certificate/" data-r="/certificate">Certificate</a>
+    </nav>
+    <div class="search-wrap" id="search-wrap">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, projects, terms" aria-label="Search the course" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="q-res" class="q-res" role="listbox" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a id="ring" class="ring" href="../learn/" aria-label="Course progress"><span>0%</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="map-scrim" aria-hidden="true"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">JavaScript is turned off, so the simulators, search and quizzes will not run — but every lesson, project and glossary term is still readable below and through the links on this page.</p></noscript>
+    
+<section class="page-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Projects</span></nav>
+  <h1>Projects</h1>
+  <p>Learning sticks when you build. Every project includes the parts, connections and code (or the lab procedure), and what you should see. Pick a category:</p>
+</section>
+<div class="cat-tabs" id="f-cat" role="tablist">
+  <button data-v="all" class="on">All <small>43</small></button>
+  <button data-v="mcu" class="">Microcontroller <small>21</small></button><button data-v="vlsi" class="">VLSI <small>5</small></button><button data-v="sim" class="">Simulation <small>7</small></button><button data-v="lab" class="">Lab <small>10</small></button>
+</div>
+<p class="cat-desc" id="cat-desc">Microcontroller builds, VLSI designs, simulations and lab experiments.</p>
+<div class="filters">
+  <div class="filter-row" id="f-plat"></div>
+  <div class="filter-row" id="f-diff"><span>Level</span>
+    <button class="fchip" data-v="all">Any</button>
+    <button class="fchip" data-v="Easy">Easy</button><button class="fchip" data-v="Medium">Medium</button><button class="fchip" data-v="Advanced">Advanced</button>
+    <span class="proj-count" id="p-count">43 shown</span>
+  </div>
+</div>
+<div class="proj-grid" id="p-grid">
+        <a class="proj-card" href="../projects/flasher555/">
+          <div class="tags"><span class="plat analog">Circuit</span><span class="cat-tag">Lab</span></div>
+          <h3>555 Timer LED Flasher</h3>
+          <p>The legendary 555 timer IC · RC timing in a real circuit · Astable (free-running) oscillators</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>30 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/darksensor/">
+          <div class="tags"><span class="plat analog">Circuit</span><span class="cat-tag">Lab</span></div>
+          <h3>Automatic Dark-Activated Light</h3>
+          <p>Transistor as a switch · Voltage divider with an LDR · Designing without code</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>30 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/traffic/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Traffic Light Controller</h3>
+          <p>Digital output · Timing with delay() · Writing your own function</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>30 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/reaction/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Reaction Timer Game</h3>
+          <p>millis() timing · Random numbers · Detecting cheating (early presses)</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>30 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/nightlamp/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Automatic Night Lamp</h3>
+          <p>Voltage divider · Analog input (ADC) · Thresholds & decisions</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>40 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/morse/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Morse Code Transmitter</h3>
+          <p>Arrays and lookup tables · Strings and characters · Timing-based communication (the ancestor of UART!)</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>45 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/distance/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Ultrasonic Distance Meter</h3>
+          <p>Timing pulses with pulseIn() · Speed of sound physics · Echo ranging — the principle behind sonar and radar</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>45 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/weather/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Temperature & Humidity Monitor</h3>
+          <p>Using libraries · Digital sensor protocols · Handling sensor errors</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>45 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/tripwire/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Laser Tripwire Security System</h3>
+          <p>Self-calibrating sensors · Latching alarms (state) · Perimeter security basics</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/plant/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Smart Plant Watering System</h3>
+          <p>Analog sensors · MOSFET switching of a motor · Hysteresis in control systems</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1–2 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/imu/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Attitude Indicator with MPU6050</h3>
+          <p>I²C register-level reading · Accelerometer maths (pitch & roll) · The sensor inside every drone and aircraft</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Advanced"><i class="on"></i><i class="on"></i><i class="on"></i></span> Advanced</span><span>1–2 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/linefollower/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Line-Following Robot</h3>
+          <p>H-bridge motor drivers · Sensor-based feedback control · Building a complete robot</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Advanced"><i class="on"></i><i class="on"></i><i class="on"></i></span> Advanced</span><span>3–4 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/radar/">
+          <div class="tags"><span class="plat arduino">Arduino</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Mini Radar Scanner</h3>
+          <p>Servo control (PWM) · Combining sensors & actuators · Sending data to a PC for plotting</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Advanced"><i class="on"></i><i class="on"></i><i class="on"></i></span> Advanced</span><span>2–3 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/esp-dimmer/">
+          <div class="tags"><span class="plat esp32">ESP32</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Wi-Fi LED Dimmer from Your Phone</h3>
+          <p>ESP32 web server · HTML + JavaScript served from a microcontroller · PWM over Wi-Fi</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>40 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/esp-bt/">
+          <div class="tags"><span class="plat esp32">ESP32</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Bluetooth Remote Control</h3>
+          <p>Bluetooth Classic (SPP) · Command parsing · Phone-to-hardware control without Wi-Fi</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>30 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/esp-weather/">
+          <div class="tags"><span class="plat esp32">ESP32</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>IoT Weather Dashboard</h3>
+          <p>JSON APIs · Live-updating web pages with fetch() · Separating data from presentation</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/esp-gps/">
+          <div class="tags"><span class="plat esp32">ESP32</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>GPS Tracker with Live Map Link</h3>
+          <p>UART with a second hardware serial port · NMEA sentences and the TinyGPS++ library · Satellite navigation basics</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/esp-sleep/">
+          <div class="tags"><span class="plat esp32">ESP32</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Battery Sensor Node with Deep Sleep</h3>
+          <p>Deep sleep and wake-up timers · RTC memory that survives sleep · Battery-life calculations</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Advanced"><i class="on"></i><i class="on"></i><i class="on"></i></span> Advanced</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/pico-breathe/">
+          <div class="tags"><span class="plat pico">Pico</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Breathing LED in MicroPython</h3>
+          <p>MicroPython setup with Thonny · PWM with duty_u16() · Why brightness looks non-linear to the eye</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>20 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/pico-temp/">
+          <div class="tags"><span class="plat pico">Pico</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Temperature Logger with the Pico's Built-in Sensor</h3>
+          <p>Internal ADC channels · Converting ADC counts to real units · Writing CSV files to flash</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>30 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/pi-dashboard/">
+          <div class="tags"><span class="plat raspi">Raspberry Pi</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Home Control Panel with Flask</h3>
+          <p>Python web apps with Flask · gpiozero for GPIO control · Reading system data (CPU temperature)</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/pi-motioncam/">
+          <div class="tags"><span class="plat raspi">Raspberry Pi</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Motion-Activated Security Camera</h3>
+          <p>PIR motion sensors · The Raspberry Pi camera with Picamera2 · Event-driven Python</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/pi-face/">
+          <div class="tags"><span class="plat raspi">Raspberry Pi</span><span class="cat-tag">Microcontroller</span></div>
+          <h3>Face Detection with OpenCV</h3>
+          <p>Computer vision with OpenCV · Haar cascade classifiers · Real-time image processing on embedded Linux</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Advanced"><i class="on"></i><i class="on"></i><i class="on"></i></span> Advanced</span><span>2 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/lab-rectifier/">
+          <div class="tags"><span class="plat lab">Lab</span></div>
+          <h3>Half-wave and Full-wave Rectifiers with Filter</h3>
+          <p>How diodes rectify AC · DC output and ripple, with and without a capacitor · Peak inverse voltage (PIV)</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1 lab session</span></div>
+        </a>
+        <a class="proj-card" href="../projects/lab-zener/">
+          <div class="tags"><span class="plat lab">Lab</span></div>
+          <h3>Zener Diode Voltage Regulator</h3>
+          <p>Reverse breakdown in a Zener diode · Line regulation and load regulation · Choosing the series resistor</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1 lab session</span></div>
+        </a>
+        <a class="proj-card" href="../projects/lab-clipper/">
+          <div class="tags"><span class="plat lab">Lab</span></div>
+          <h3>Clipper and Clamper Circuits</h3>
+          <p>Shaping waveforms with diodes · Clipping at a chosen level with a DC reference · Shifting a waveform's DC level (clamping)</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1 lab session</span></div>
+        </a>
+        <a class="proj-card" href="../projects/lab-ce-amp/">
+          <div class="tags"><span class="plat lab">Lab</span></div>
+          <h3>Common-Emitter Amplifier: Frequency Response</h3>
+          <p>Voltage-divider biasing · Measuring gain in dB · Finding bandwidth from a frequency response</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1–2 lab sessions</span></div>
+        </a>
+        <a class="proj-card" href="../projects/lab-opamp/">
+          <div class="tags"><span class="plat lab">Lab</span></div>
+          <h3>Op-Amp Inverting and Non-Inverting Amplifiers</h3>
+          <p>Op-amp pinout and dual power supply · Gain set by two resistors · Saturation limits</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1 lab session</span></div>
+        </a>
+        <a class="proj-card" href="../projects/lab-rc-osc/">
+          <div class="tags"><span class="plat lab">Lab</span></div>
+          <h3>RC Phase-Shift Oscillator</h3>
+          <p>Barkhausen criterion in practice · Three RC sections giving 180° shift · Measuring frequency on an oscilloscope</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1 lab session</span></div>
+        </a>
+        <a class="proj-card" href="../projects/lab-logic-ics/">
+          <div class="tags"><span class="plat lab">Lab</span></div>
+          <h3>Logic Gates and a Half Adder with 74-Series ICs</h3>
+          <p>Reading IC pinouts · Verifying truth tables in hardware · Building a half adder from XOR and AND</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1 lab session</span></div>
+        </a>
+        <a class="proj-card" href="../projects/lab-counter/">
+          <div class="tags"><span class="plat lab">Lab</span></div>
+          <h3>Decade Counter with 7-Segment Display</h3>
+          <p>BCD counting with the 7490 · Decoding BCD to seven segments with the 7447 · Generating a 1 Hz clock with a 555</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1–2 lab sessions</span></div>
+        </a>
+        <a class="proj-card" href="../projects/vlsi-alu/">
+          <div class="tags"><span class="plat verilog">Verilog</span><span class="cat-tag">VLSI</span></div>
+          <h3>4-bit ALU with a Self-Checking Testbench</h3>
+          <p>Combinational design with case statements · Carry and borrow with concatenation · Random, self-checking verification</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1–2 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/vlsi-traffic/">
+          <div class="tags"><span class="plat verilog">Verilog</span><span class="cat-tag">VLSI</span></div>
+          <h3>Traffic Light Controller (FSM)</h3>
+          <p>Writing a Moore state machine · Parameterised timing · Reading waveforms in EPWave or GTKWave</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1–2 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/vlsi-uart/">
+          <div class="tags"><span class="plat verilog">Verilog</span><span class="cat-tag">VLSI</span></div>
+          <h3>UART Transmitter</h3>
+          <p>Baud-rate generation from a system clock · Serialising a frame: start, 8 data bits (LSB first), stop · Checking a serial output in a testbench</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>2–3 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/vlsi-pwm/">
+          <div class="tags"><span class="plat verilog">Verilog</span><span class="cat-tag">VLSI</span></div>
+          <h3>PWM Generator</h3>
+          <p>Counter-compare PWM, as used inside every microcontroller timer · Parameterised width · Measuring duty cycle in a testbench</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/vlsi-7seg/">
+          <div class="tags"><span class="plat verilog">Verilog</span><span class="cat-tag">VLSI</span></div>
+          <h3>Up/Down Counter on a 7-Segment Display (FPGA)</h3>
+          <p>Clock division · BCD up/down counting · A 7-segment decoder and FPGA pin constraints</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>2–3 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/sim-am/">
+          <div class="tags"><span class="plat python">Python</span><span class="cat-tag">Simulation</span></div>
+          <h3>AM Modulation and Demodulation</h3>
+          <p>Generating an AM signal · Seeing the carrier and sidebands in the spectrum · Recovering the message with an envelope detector</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/sim-fft/">
+          <div class="tags"><span class="plat python">Python</span><span class="cat-tag">Simulation</span></div>
+          <h3>Build a Spectrum Analyser with the FFT</h3>
+          <p>What the FFT computes · Frequency resolution and windowing · Finding tones buried in noise</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/sim-bpsk/">
+          <div class="tags"><span class="plat python">Python</span><span class="cat-tag">Simulation</span></div>
+          <h3>BPSK Bit Error Rate over a Noisy Channel</h3>
+          <p>Monte Carlo simulation of a digital link · Additive white Gaussian noise (AWGN) · Comparing simulated BER with theory</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1–2 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/sim-qam/">
+          <div class="tags"><span class="plat python">Python</span><span class="cat-tag">Simulation</span></div>
+          <h3>16-QAM Constellation and Symbol Errors</h3>
+          <p>Building a QAM constellation · How noise spreads received symbols · Nearest-point decisions and symbol error rate</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1–2 hours</span></div>
+        </a>
+        <a class="proj-card" href="../projects/sim-fir/">
+          <div class="tags"><span class="plat python">Python</span><span class="cat-tag">Simulation</span></div>
+          <h3>Design a Digital FIR Filter</h3>
+          <p>Designing a low-pass FIR filter with the window method · Plotting frequency response · Filter delay (group delay)</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1 hour</span></div>
+        </a>
+        <a class="proj-card" href="../projects/sim-spice-rc/">
+          <div class="tags"><span class="plat spice">SPICE</span><span class="cat-tag">Simulation</span></div>
+          <h3>RC Low-Pass Filter: SPICE AC Analysis</h3>
+          <p>Writing a SPICE netlist · AC (frequency sweep) analysis · Measuring the −3 dB cut-off automatically</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Easy"><i class="on"></i><i class=""></i><i class=""></i></span> Easy</span><span>45 min</span></div>
+        </a>
+        <a class="proj-card" href="../projects/sim-spice-rect/">
+          <div class="tags"><span class="plat spice">SPICE</span><span class="cat-tag">Simulation</span></div>
+          <h3>Full-Wave Bridge Rectifier: SPICE Transient</h3>
+          <p>Transient (time-domain) simulation · Diode models · Measuring ripple automatically</p>
+          <div class="p-meta"><span><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</span><span>1 hour</span></div>
+        </a></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="about">
+        <p class="f-title">Made by Mathews V Manoj</p>
+        <p class="role">Electronics &amp; Communication Engineering student · Muthoot Institute of Technology and Science (KTU), Kerala</p>
+        <p class="role">Open source under the MIT licence · <a href="https://github.com/MathewsV-Manoj/opencircuit-academy">Source, issues and contributions</a></p>
+      </div>
+      <div class="contact">
+        <p class="f-title">Get in touch</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+        <ul>
+          <li><span>Email</span><a href="mailto:mathewvmanoj8@gmail.com">mathewvmanoj8@gmail.com</a><button class="copy-txt" type="button" data-copy="mathewvmanoj8@gmail.com">Copy</button></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener">in/mathews-v-manoj</a></li>
+        </ul>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <p class="f-title">Site</p>
+        <a href="../learn/">Course</a>
+        <a href="../projects/">Projects</a>
+        <a href="../glossary/">Glossary</a>
+        <a href="../certificate/">Certificate</a>
+        <a href="#" id="reset">Reset my progress</a>
+      </nav>
+    </div>
+    <div class="f-bottom">OpenCircuit Academy · Free and open source · © 2026 Mathews V Manoj</div>
+  </footer>
+
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/content/01-basics.js"></script>
+  <script src="../assets/js/content/02-components.js"></script>
+  <script src="../assets/js/content/03-circuits.js"></script>
+  <script src="../assets/js/content/04-semiconductors.js"></script>
+  <script src="../assets/js/content/05-digital.js"></script>
+  <script src="../assets/js/content/06-arduino.js"></script>
+  <script src="../assets/js/content/07-embedded.js"></script>
+  <script src="../assets/js/content/08-vlsi.js"></script>
+  <script src="../assets/js/content/09-boards.js"></script>
+  <script src="../assets/js/content/10-analog.js"></script>
+  <script src="../assets/js/content/11-digital-systems.js"></script>
+  <script src="../assets/js/content/12-vlsi2.js"></script>
+  <script src="../assets/js/content/13-comm.js"></script>
+  <script src="../assets/js/content/14-dcomm.js"></script>
+  <script src="../assets/js/content/15-wireless.js"></script>
+  <script src="../assets/js/content/16-power.js"></script>
+  <script src="../assets/js/content/17-industry.js"></script>
+  <script src="../assets/js/content/tracks.js"></script>
+  <script src="../assets/js/content/tracks-depth.js"></script>
+  <script src="../assets/js/content/recaps.js"></script>
+  <script src="../assets/js/content/recaps-more.js"></script>
+  <script src="../assets/js/content/projects.js"></script>
+  <script src="../assets/js/content/projects-more.js"></script>
+  <script src="../assets/js/content/project-depth.js"></script>
+  <script src="../assets/js/content/practice.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

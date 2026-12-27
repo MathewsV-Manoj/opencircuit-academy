@@ -1,0 +1,13 @@
+{
+  "name": "opencircuit-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A free, open electronics course — static pages, interactive simulators and zero-dependency tooling.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node tools/build.mjs && node --test tools/test.mjs"
+  },
+  "license": "MIT"
+}

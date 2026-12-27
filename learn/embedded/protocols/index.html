@@ -1,0 +1,270 @@
+<!-- Generated from tools/shell.html by tools/build.mjs. Do not edit directly. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Communication: UART, I²C &amp; SPI · OpenCircuit Academy</title>
+  <meta name="description" content="Chips need to talk — to sensors, displays, memory and each other. Three protocols cover almost everything you'll meet. UART — the phone call Two wires: TX…">
+  <meta name="author" content="Mathews V Manoj">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mathewsv-manoj.github.io/opencircuit-academy/learn/embedded/protocols/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenCircuit Academy">
+  <meta property="og:title" content="Communication: UART, I²C &amp; SPI · OpenCircuit Academy">
+  <meta property="og:description" content="Chips need to talk — to sensors, displays, memory and each other. Three protocols cover almost everything you'll meet. UART — the phone call Two wires: TX…">
+  <meta property="og:url" content="https://mathewsv-manoj.github.io/opencircuit-academy/learn/embedded/protocols/">
+  <meta property="og:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCircuit Academy: a free electronics course by Mathews V Manoj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Communication: UART, I²C &amp; SPI · OpenCircuit Academy">
+  <meta name="twitter:description" content="Chips need to talk — to sensors, displays, memory and each other. Three protocols cover almost everything you'll meet. UART — the phone call Two wires: TX…">
+  <meta name="twitter:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M4 50h18l8-22 12 44 12-44 12 44 8-22h22' fill='none' stroke='%23b8561b' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../assets/css/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="readbar" class="readbar" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="logo" href="../../../"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 3 10 3-10 3 10 2-5h5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Open<b>Circuit</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../learn/" data-r="/learn">Learn</a>
+      <a href="../../../projects/" data-r="/projects">Projects</a>
+      <a href="../../../glossary/" data-r="/glossary">Glossary</a>
+      <a href="../../../certificate/" data-r="/certificate">Certificate</a>
+    </nav>
+    <div class="search-wrap" id="search-wrap">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, projects, terms" aria-label="Search the course" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="q-res" class="q-res" role="listbox" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a id="ring" class="ring" href="../../../learn/" aria-label="Course progress"><span>0%</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="map-scrim" aria-hidden="true"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">JavaScript is turned off, so the simulators, search and quizzes will not run — but every lesson, project and glossary term is still readable below and through the links on this page.</p></noscript>
+    
+<div class="lesson-layout">
+  
+  <aside class="side" id="side" aria-label="Course map">
+    <div class="side-head"><b>Course map</b><button class="icon-btn side-close" type="button" data-close-map aria-label="Close course map">×</button></div>
+    <div class="map"><details class="map-branch" >
+        <summary><span>Foundations</span><small>0/13</small></summary>
+        <details class="map-mod" >
+          <summary class=""><span class="chk"></span>The Spark: What Is Electricity?</summary>
+          <ol><li class=" "><a href="../../../learn/basics/atoms/"><span class="chk"></span>Everything starts with the electron</a></li><li class=" "><a href="../../../learn/basics/vir/"><span class="chk"></span>Voltage, current & resistance</a></li><li class=" "><a href="../../../learn/basics/ohm/"><span class="chk"></span>Ohm's law & power</a></li><li class=" "><a href="../../../learn/basics/acdc/"><span class="chk"></span>AC vs DC, and staying safe</a></li>
+            <li class=" "><a href="../../../quiz/basics/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" >
+          <summary class=""><span class="chk"></span>Meet the Components</summary>
+          <ol><li class=" "><a href="../../../learn/components/resistors/"><span class="chk"></span>Resistors & the colour code</a></li><li class=" "><a href="../../../learn/components/capacitors/"><span class="chk"></span>Capacitors: tiny rechargeable tanks</a></li><li class=" "><a href="../../../learn/components/inductors/"><span class="chk"></span>Inductors: the flywheel of electronics</a></li><li class=" "><a href="../../../learn/components/diodes/"><span class="chk"></span>Diodes & LEDs: one-way streets</a></li><li class=" "><a href="../../../learn/components/tools/"><span class="chk"></span>Your toolkit: breadboard & multimeter</a></li>
+            <li class=" "><a href="../../../quiz/components/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" >
+          <summary class=""><span class="chk"></span>Building Circuits</summary>
+          <ol><li class=" "><a href="../../../learn/circuits/series-parallel/"><span class="chk"></span>Series & parallel</a></li><li class=" "><a href="../../../learn/circuits/divider/"><span class="chk"></span>The voltage divider</a></li><li class=" "><a href="../../../learn/circuits/kirchhoff/"><span class="chk"></span>Kirchhoff's two laws</a></li><li class=" "><a href="../../../learn/circuits/schematics/"><span class="chk"></span>Reading schematics</a></li>
+            <li class=" "><a href="../../../quiz/circuits/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details>
+      </details><details class="map-branch" >
+        <summary><span>Analog Electronics</span><small>0/8</small></summary>
+        <details class="map-mod" >
+          <summary class=""><span class="chk"></span>Semiconductors & Transistors</summary>
+          <ol><li class=" "><a href="../../../learn/semiconductors/semis/"><span class="chk"></span>What makes a semiconductor special?</a></li><li class=" "><a href="../../../learn/semiconductors/bjt/"><span class="chk"></span>The BJT: a current-controlled switch</a></li><li class=" "><a href="../../../learn/semiconductors/mosfet/"><span class="chk"></span>MOSFETs: voltage-controlled switches</a></li><li class=" "><a href="../../../learn/semiconductors/opamp/"><span class="chk"></span>Op-amps: the Swiss army knife</a></li>
+            <li class=" "><a href="../../../quiz/semiconductors/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" >
+          <summary class=""><span class="chk"></span>Analog Circuits in Practice</summary>
+          <ol><li class=" "><a href="../../../learn/analog/psu/"><span class="chk"></span>From wall socket to 5 V: the power supply</a></li><li class=" "><a href="../../../learn/analog/amplifiers/"><span class="chk"></span>Amplifiers: making small signals big</a></li><li class=" "><a href="../../../learn/analog/filters/"><span class="chk"></span>Filters: keeping the frequencies you want</a></li><li class=" "><a href="../../../learn/analog/oscillators/"><span class="chk"></span>Oscillators: circuits that create signals</a></li>
+            <li class=" "><a href="../../../quiz/analog/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details>
+      </details><details class="map-branch" >
+        <summary><span>Digital Electronics</span><small>0/8</small></summary>
+        <details class="map-mod" >
+          <summary class=""><span class="chk"></span>Digital Electronics</summary>
+          <ol><li class=" "><a href="../../../learn/digital/binary/"><span class="chk"></span>Analog vs digital, and binary</a></li><li class=" "><a href="../../../learn/digital/gates/"><span class="chk"></span>Logic gates</a></li><li class=" "><a href="../../../learn/digital/combinational/"><span class="chk"></span>Building with gates: the adder</a></li><li class=" "><a href="../../../learn/digital/sequential/"><span class="chk"></span>Memory, flip-flops & clocks</a></li>
+            <li class=" "><a href="../../../quiz/digital/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" >
+          <summary class=""><span class="chk"></span>Digital Systems Design</summary>
+          <ol><li class=" "><a href="../../../learn/digital2/counters/"><span class="chk"></span>Counters and shift registers</a></li><li class=" "><a href="../../../learn/digital2/fsm/"><span class="chk"></span>Finite state machines</a></li><li class=" "><a href="../../../learn/digital2/memory/"><span class="chk"></span>Memory: where data lives</a></li><li class=" "><a href="../../../learn/digital2/adc-fpga/"><span class="chk"></span>ADCs, DACs and FPGAs</a></li>
+            <li class=" "><a href="../../../quiz/digital2/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details>
+      </details><details class="map-branch" open>
+        <summary><span>Embedded Systems</span><small>0/17</small></summary>
+        <details class="map-mod" >
+          <summary class=""><span class="chk"></span>Arduino: Your First Microcontroller</summary>
+          <ol><li class=" "><a href="../../../learn/arduino/mcu/"><span class="chk"></span>What is a microcontroller?</a></li><li class=" "><a href="../../../learn/arduino/board/"><span class="chk"></span>Tour of the Arduino Uno</a></li><li class=" "><a href="../../../learn/arduino/blink/"><span class="chk"></span>Your first sketch: Blink</a></li><li class=" "><a href="../../../learn/arduino/input/"><span class="chk"></span>Reading buttons (digital input)</a></li><li class=" "><a href="../../../learn/arduino/analog/"><span class="chk"></span>Reading sensors (analog input & ADC)</a></li><li class=" "><a href="../../../learn/arduino/pwm/"><span class="chk"></span>Faking analog output with PWM</a></li><li class=" "><a href="../../../learn/arduino/serial/"><span class="chk"></span>Talking to your PC: Serial</a></li>
+            <li class=" "><a href="../../../quiz/arduino/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" open>
+          <summary class=""><span class="chk"></span>Embedded Systems</summary>
+          <ol><li class=" "><a href="../../../learn/embedded/what/"><span class="chk"></span>What is an embedded system?</a></li><li class=" "><a href="../../../learn/embedded/registers/"><span class="chk"></span>Inside the MCU: memory & registers</a></li><li class=" "><a href="../../../learn/embedded/interrupts/"><span class="chk"></span>Interrupts & timers</a></li><li class="cur "><a href="../../../learn/embedded/protocols/"><span class="chk"></span>Communication: UART, I²C & SPI</a></li><li class=" "><a href="../../../learn/embedded/beyond/"><span class="chk"></span>RTOS, low power & beyond Arduino</a></li>
+            <li class=" "><a href="../../../quiz/embedded/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" >
+          <summary class=""><span class="chk"></span>Beyond Arduino: ESP32 & Raspberry Pi</summary>
+          <ol><li class=" "><a href="../../../learn/boards/choose/"><span class="chk"></span>Choosing the right board</a></li><li class=" "><a href="../../../learn/boards/esp32/"><span class="chk"></span>ESP32: your first Wi-Fi microcontroller</a></li><li class=" "><a href="../../../learn/boards/webserver/"><span class="chk"></span>ESP32 web server: control from your phone</a></li><li class=" "><a href="../../../learn/boards/pico/"><span class="chk"></span>Raspberry Pi Pico & MicroPython</a></li><li class=" "><a href="../../../learn/boards/raspi/"><span class="chk"></span>Raspberry Pi: a computer for your projects</a></li>
+            <li class=" "><a href="../../../quiz/boards/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details>
+      </details><details class="map-branch" >
+        <summary><span>Communication Systems</span><small>0/12</small></summary>
+        <details class="map-mod" >
+          <summary class=""><span class="chk"></span>Communication Systems: The Basics</summary>
+          <ol><li class=" "><a href="../../../learn/comm/signals/"><span class="chk"></span>Signals, frequency and spectrum</a></li><li class=" "><a href="../../../learn/comm/noise/"><span class="chk"></span>Decibels, noise and SNR</a></li><li class=" "><a href="../../../learn/comm/am/"><span class="chk"></span>Modulation and AM</a></li><li class=" "><a href="../../../learn/comm/fm-radio/"><span class="chk"></span>FM and the radio receiver</a></li>
+            <li class=" "><a href="../../../quiz/comm/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" >
+          <summary class=""><span class="chk"></span>Digital Communication</summary>
+          <ol><li class=" "><a href="../../../learn/dcomm/sampling/"><span class="chk"></span>Sampling and the Nyquist theorem</a></li><li class=" "><a href="../../../learn/dcomm/pcm/"><span class="chk"></span>PCM: turning samples into bits</a></li><li class=" "><a href="../../../learn/dcomm/digital-mod/"><span class="chk"></span>Digital modulation: ASK, FSK, PSK, QAM</a></li><li class=" "><a href="../../../learn/dcomm/coding-mux/"><span class="chk"></span>Error correction and sharing the channel</a></li>
+            <li class=" "><a href="../../../quiz/dcomm/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" >
+          <summary class=""><span class="chk"></span>Wireless, RF and Radar</summary>
+          <ol><li class=" "><a href="../../../learn/wireless/antennas/"><span class="chk"></span>Antennas and how radio travels</a></li><li class=" "><a href="../../../learn/wireless/link-budget/"><span class="chk"></span>Link budget: will the signal get there?</a></li><li class=" "><a href="../../../learn/wireless/standards/"><span class="chk"></span>Wireless standards: Bluetooth to 5G</a></li><li class=" "><a href="../../../learn/wireless/sat-radar/"><span class="chk"></span>Satellites, navigation and radar</a></li>
+            <li class=" "><a href="../../../quiz/wireless/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details>
+      </details><details class="map-branch" >
+        <summary><span>VLSI & Chip Design</span><small>0/8</small></summary>
+        <details class="map-mod" >
+          <summary class=""><span class="chk"></span>VLSI: Electronics on a Chip</summary>
+          <ol><li class=" "><a href="../../../learn/vlsi/intro/"><span class="chk"></span>What is VLSI?</a></li><li class=" "><a href="../../../learn/vlsi/cmos/"><span class="chk"></span>CMOS: the building block of every chip</a></li><li class=" "><a href="../../../learn/vlsi/flow/"><span class="chk"></span>How a chip is designed</a></li><li class=" "><a href="../../../learn/vlsi/verilog/"><span class="chk"></span>Your first Verilog</a></li>
+            <li class=" "><a href="../../../quiz/vlsi/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details><details class="map-mod" >
+          <summary class=""><span class="chk"></span>VLSI Design in Industry</summary>
+          <ol><li class=" "><a href="../../../learn/vlsi2/rtl/"><span class="chk"></span>Writing good RTL</a></li><li class=" "><a href="../../../learn/vlsi2/timing/"><span class="chk"></span>Timing: setup, hold and clock speed</a></li><li class=" "><a href="../../../learn/vlsi2/verification/"><span class="chk"></span>Verification: proving the chip works</a></li><li class=" "><a href="../../../learn/vlsi2/physical/"><span class="chk"></span>Physical design and the chip business</a></li>
+            <li class=" "><a href="../../../quiz/vlsi2/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details>
+      </details><details class="map-branch" >
+        <summary><span>Power Electronics</span><small>0/4</small></summary>
+        <details class="map-mod" >
+          <summary class=""><span class="chk"></span>Power Electronics</summary>
+          <ol><li class=" "><a href="../../../learn/power/why-switch/"><span class="chk"></span>Why switch? Linear vs switching power</a></li><li class=" "><a href="../../../learn/power/buck-boost/"><span class="chk"></span>Buck and boost converters</a></li><li class=" "><a href="../../../learn/power/inverters-motors/"><span class="chk"></span>Inverters and motor drives</a></li><li class=" "><a href="../../../learn/power/ev-solar/"><span class="chk"></span>Batteries, EVs and solar</a></li>
+            <li class=" "><a href="../../../quiz/power/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details>
+      </details><details class="map-branch" >
+        <summary><span>Industry & Careers</span><small>0/4</small></summary>
+        <details class="map-mod" >
+          <summary class=""><span class="chk"></span>How the Electronics Industry Works</summary>
+          <ol><li class=" "><a href="../../../learn/industry/lifecycle/"><span class="chk"></span>From idea to product</a></li><li class=" "><a href="../../../learn/industry/pcb/"><span class="chk"></span>PCB design and manufacturing</a></li><li class=" "><a href="../../../learn/industry/testing/"><span class="chk"></span>Testing, standards and certification</a></li><li class=" "><a href="../../../learn/industry/careers/"><span class="chk"></span>Careers and your roadmap</a></li>
+            <li class=" "><a href="../../../quiz/industry/"><span class="chk"></span>Module quiz</a></li></ol>
+        </details>
+      </details></div>
+  </aside>
+  <article class="lesson">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">Home</a><span class="sep" aria-hidden="true">›</span><a href="../../../track/embedded/">Embedded Systems</a><span class="sep" aria-hidden="true">›</span><a href="../../../learn/embedded/">Embedded Systems</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Communication: UART, I²C & SPI</span></nav>
+    <button class="btn ghost small map-btn" type="button" data-open-map>☰ Course map</button>
+    <div class="lesson-meta"><span>Lesson 4 of 5</span><span>2 min read</span><span>2 practice problems</span></div>
+    <div class="mod-progress" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class="cur"></i><i class=""></i></div>
+    <h1>Communication: UART, I²C & SPI</h1>
+    <div class="big-idea"><span class="eyebrow">In short</span><p>UART, I²C and SPI are the three languages chips use to talk to each other.</p></div>
+    
+<p class="lead">Chips need to talk — to sensors, displays, memory and each other. Three protocols cover almost everything you'll meet.</p>
+<h2>UART — the phone call</h2>
+<p>Two wires: <b>TX</b> (transmit) and <b>RX</b> (receive), crossed between devices. No shared clock — both sides agree on a speed (the <b>baud rate</b>) in advance. Each byte is sent as: <b>start bit (0) → 8 data bits (LSB first) → stop bit (1)</b>.</p>
+<section class="lab"><div class="lab-head"><span class="lab-badge">Try it</span><h3>UART frame visualiser: type a character</h3></div><div class="widget" data-widget="uart"></div></section>
+<h2>I²C — the classroom roll call</h2>
+<p>Two wires shared by <b>many devices</b>: <b>SDA</b> (data) and <b>SCL</b> (clock). Each device has a unique 7-bit <b>address</b>. The controller calls an address, and only that device answers.</p>
+<div class="code"><div class="code-head"><span>cpp</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c-kw">#include</span> &lt;Wire.h&gt;
+
+<span class="c-kw">void</span> setup() {
+  Wire.begin();
+  Serial.begin(<span class="c-num">9600</span>);
+  <span class="c-com">// Scan the bus and list every device found</span>
+  <span class="c-kw">for</span> (byte addr = <span class="c-num">1</span>; addr &lt; <span class="c-num">127</span>; addr++) {
+    Wire.beginTransmission(addr);
+    <span class="c-kw">if</span> (Wire.endTransmission() == <span class="c-num">0</span>) {
+      Serial.print(<span class="c-str">"Found device at 0x"</span>);
+      Serial.println(addr, HEX);
+    }
+  }
+}
+
+<span class="c-kw">void</span> loop() {}</code></pre></div>
+<h2>SPI — the express highway</h2>
+<p>Four wires: <b>MOSI</b>, <b>MISO</b>, <b>SCK</b> (clock) and <b>CS</b> (chip select, one per device). Full-duplex and fast (tens of MHz). Used for SD cards, TFT displays and fast ADCs.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>UART</th><th>I²C</th><th>SPI</th></tr></thead><tbody><tr><td>Wires</td><td>2 (TX, RX)</td><td>2 (SDA, SCL)</td><td>4 + 1 CS per device</td></tr><tr><td>Clock</td><td>None (agreed baud)</td><td>Shared</td><td>Shared</td></tr><tr><td>Devices</td><td>2 (point to point)</td><td>Up to ~112 by address</td><td>Many (one CS each)</td></tr><tr><td>Speed</td><td>~115 kbps typical</td><td>100 k – 1 Mbps</td><td>1 – 50+ Mbps</td></tr><tr><td>Typical use</td><td>GPS, Bluetooth, debug</td><td>Sensors, OLED, RTC</td><td>SD card, displays, flash</td></tr></tbody></table></div>
+<aside class="callout fact"><div class="callout-title">Did you know?</div><p>Defence and aerospace also use rugged buses like <b>MIL-STD-1553</b> (aircraft), <b>CAN</b> (vehicles) and <b>RS-485</b> (industrial) — all built on the same ideas you just learned.</p></aside>
+
+    <section class="practice">
+      <h2>Practice</h2>
+      <p class="muted small">Try each problem on paper first, then open the worked solution.</p>
+      <details class="prob"><summary><span class="qn">Q1</span><span>How many addresses does 7-bit I²C allow, and why are only about 112 usable?</span></summary><div class="sol"><span class="eyebrow">Worked solution</span><div>2⁷ = <b>128</b> addresses. Some are <b>reserved</b> (for general call, 10-bit addressing and future use), leaving about 112 for devices.</div></div></details><details class="prob"><summary><span class="qn">Q2</span><span>An SPI bus has three devices. How many signal wires are needed?</span></summary><div class="sol"><span class="eyebrow">Worked solution</span><div>Shared MOSI, MISO and SCK (3) plus one CS per device (3) = <b>6 wires</b>, plus ground.</div></div></details>
+    </section>
+    <section class="recap recap-sprint" data-recap-key="embedded/protocols"><div class="recap-sprint-top"><div><span class="eyebrow">Active recall · +15 XP</span><div class="recap-head">Recap sprint</div><p>Try to recall each idea, then reveal it. Complete the sprint to earn XP.</p></div><span class="recap-score">Ready</span></div><ol><li><details><summary>Recall this idea</summary><p>UART: 2 wires, no clock, start/data/stop bits.</p></details></li><li><details><summary>Recall this idea</summary><p>I²C: 2 shared wires, devices chosen by address.</p></details></li><li><details><summary>Recall this idea</summary><p>SPI: 4+ wires, fastest, one chip-select per device.</p></details></li></ol><label class="recall-check"><input type="checkbox" data-recall-attempt="embedded/protocols" > I tried to recall the ideas before revealing the answers.</label><button class="btn primary small" type="button" data-recap-complete="embedded/protocols" disabled>Mark sprint complete · +15 XP</button></section>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="pg prev" href="../../../learn/embedded/interrupts/"><small>← Previous</small><b>Interrupts & timers</b></a>
+      <a class="pg next" href="../../../learn/embedded/beyond/" data-complete="embedded/protocols"><small>Next →</small><b>RTOS, low power & beyond Arduino</b></a>
+    </nav>
+  </article>
+  <nav class="toc" aria-label="On this page"><span class="eyebrow">On this page</span><div id="toc-links"></div></nav>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="about">
+        <p class="f-title">Made by Mathews V Manoj</p>
+        <p class="role">Electronics &amp; Communication Engineering student · Muthoot Institute of Technology and Science (KTU), Kerala</p>
+        <p class="role">Open source under the MIT licence · <a href="https://github.com/MathewsV-Manoj/opencircuit-academy">Source, issues and contributions</a></p>
+      </div>
+      <div class="contact">
+        <p class="f-title">Get in touch</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+        <ul>
+          <li><span>Email</span><a href="mailto:mathewvmanoj8@gmail.com">mathewvmanoj8@gmail.com</a><button class="copy-txt" type="button" data-copy="mathewvmanoj8@gmail.com">Copy</button></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener">in/mathews-v-manoj</a></li>
+        </ul>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <p class="f-title">Site</p>
+        <a href="../../../learn/">Course</a>
+        <a href="../../../projects/">Projects</a>
+        <a href="../../../glossary/">Glossary</a>
+        <a href="../../../certificate/">Certificate</a>
+        <a href="#" id="reset">Reset my progress</a>
+      </nav>
+    </div>
+    <div class="f-bottom">OpenCircuit Academy · Free and open source · © 2026 Mathews V Manoj</div>
+  </footer>
+
+  <script src="../../../assets/js/core.js"></script>
+  <script src="../../../assets/js/content/01-basics.js"></script>
+  <script src="../../../assets/js/content/02-components.js"></script>
+  <script src="../../../assets/js/content/03-circuits.js"></script>
+  <script src="../../../assets/js/content/04-semiconductors.js"></script>
+  <script src="../../../assets/js/content/05-digital.js"></script>
+  <script src="../../../assets/js/content/06-arduino.js"></script>
+  <script src="../../../assets/js/content/07-embedded.js"></script>
+  <script src="../../../assets/js/content/08-vlsi.js"></script>
+  <script src="../../../assets/js/content/09-boards.js"></script>
+  <script src="../../../assets/js/content/10-analog.js"></script>
+  <script src="../../../assets/js/content/11-digital-systems.js"></script>
+  <script src="../../../assets/js/content/12-vlsi2.js"></script>
+  <script src="../../../assets/js/content/13-comm.js"></script>
+  <script src="../../../assets/js/content/14-dcomm.js"></script>
+  <script src="../../../assets/js/content/15-wireless.js"></script>
+  <script src="../../../assets/js/content/16-power.js"></script>
+  <script src="../../../assets/js/content/17-industry.js"></script>
+  <script src="../../../assets/js/content/tracks.js"></script>
+  <script src="../../../assets/js/content/tracks-depth.js"></script>
+  <script src="../../../assets/js/content/recaps.js"></script>
+  <script src="../../../assets/js/content/recaps-more.js"></script>
+  <script src="../../../assets/js/content/projects.js"></script>
+  <script src="../../../assets/js/content/projects-more.js"></script>
+  <script src="../../../assets/js/content/project-depth.js"></script>
+  <script src="../../../assets/js/content/practice.js"></script>
+  <script src="../../../assets/js/widgets.js"></script>
+  <script src="../../../assets/js/app.js"></script>
+</body>
+</html>

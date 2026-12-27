@@ -1,0 +1,225 @@
+<!-- Generated from tools/shell.html by tools/build.mjs. Do not edit directly. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UART Transmitter · OpenCircuit Academy</title>
+  <meta name="description" content="This is the hardware version of the UART frame you explored in Module 7. The transmitter loads {stop, data, start} into a 10-bit frame, then holds each…">
+  <meta name="author" content="Mathews V Manoj">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mathewsv-manoj.github.io/opencircuit-academy/projects/vlsi-uart/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenCircuit Academy">
+  <meta property="og:title" content="UART Transmitter · OpenCircuit Academy">
+  <meta property="og:description" content="This is the hardware version of the UART frame you explored in Module 7. The transmitter loads {stop, data, start} into a 10-bit frame, then holds each…">
+  <meta property="og:url" content="https://mathewsv-manoj.github.io/opencircuit-academy/projects/vlsi-uart/">
+  <meta property="og:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCircuit Academy: a free electronics course by Mathews V Manoj">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UART Transmitter · OpenCircuit Academy">
+  <meta name="twitter:description" content="This is the hardware version of the UART frame you explored in Module 7. The transmitter loads {stop, data, start} into a 10-bit frame, then holds each…">
+  <meta name="twitter:image" content="https://mathewsv-manoj.github.io/opencircuit-academy/assets/og-image.png">
+  
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M4 50h18l8-22 12 44 12-44 12 44 8-22h22' fill='none' stroke='%23b8561b' stroke-width='9' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/redesign.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="readbar" class="readbar" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="logo" href="../../"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h4l2-5 3 10 3-10 3 10 2-5h5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Open<b>Circuit</b></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../learn/" data-r="/learn">Learn</a>
+      <a href="../../projects/" data-r="/projects">Projects</a>
+      <a href="../../glossary/" data-r="/glossary">Glossary</a>
+      <a href="../../certificate/" data-r="/certificate">Certificate</a>
+    </nav>
+    <div class="search-wrap" id="search-wrap">
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search lessons, projects, terms" aria-label="Search the course" autocomplete="off">
+      <kbd>/</kbd>
+      <div id="q-res" class="q-res" role="listbox" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <a id="ring" class="ring" href="../../learn/" aria-label="Course progress"><span>0%</span></a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div class="map-scrim" aria-hidden="true"></div>
+  <main id="app" tabindex="-1">
+    <noscript><p style="padding:2rem">JavaScript is turned off, so the simulators, search and quizzes will not run — but every lesson, project and glossary term is still readable below and through the links on this page.</p></noscript>
+    
+<div class="proj-layout">
+  <article class="lesson">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/">Projects</a><span class="sep" aria-hidden="true">›</span><a href="../../projects/type/vlsi/">VLSI</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">UART Transmitter</span></nav>
+    <div class="tags"><span class="plat verilog">Verilog</span><span class="cat-tag">VLSI</span></div>
+    <h1>UART Transmitter</h1>
+    <h2>How it works</h2>
+    <p>This is the hardware version of the UART frame you explored in Module 7. The transmitter loads <code>{stop, data, start}</code> into a 10-bit frame, then holds each bit on the line for <code>CLKS_PER_BIT</code> clock cycles. At 50 MHz and 9600 baud that's 50,000,000 ÷ 9600 ≈ 5208 cycles per bit.</p>
+    <div class="result-box"><span class="eyebrow">What success looks like</span><p>The log prints 'PASS: received 0x41'.</p></div>
+    <h2>You'll need</h2>
+    <p class="muted small">Tick items off as you collect them.</p>
+    <ul class="parts-list"><li><label><input type="checkbox" data-part="0" ><span>A web browser (EDA Playground) — optional FPGA board plus a USB-serial adapter to see the bytes on your PC</span></label></li></ul>
+    <h2>How to run it</h2>
+    <ol class="steps"><li>Open <b>edaplayground.com</b> and log in (free).</li><li>Paste the design into the right-hand <b>design.sv</b> pane and the testbench into the left-hand <b>testbench.sv</b> pane.</li><li>Under <i>Tools &amp; Simulators</i>, choose <b>Icarus Verilog</b>. Tick <b>Open EPWave after run</b> to see waveforms.</li><li>Click <b>Run</b> and read the PASS/FAIL messages in the log.</li><li>Offline alternative: <code>iverilog -o sim design.v tb.v &amp;&amp; vvp sim</code>, then <code>gtkwave *.vcd</code>.</li><li>On an FPGA: set CLKS_PER_BIT = clock frequency ÷ baud rate, connect <code>tx</code> to a pin wired to a USB-serial adapter's RX (share GND), and open a serial terminal at 9600 baud.</li></ol>
+    
+    <h2>Code</h2>
+    <h3>design.sv</h3><div class="code"><div class="code-head"><span>verilog</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c-kw">module</span> uart_tx #(
+  parameter CLKS_PER_BIT = <span class="c-num">5208</span>        <span class="c-com">// 50 MHz / 9600 baud</span>
+)(
+  <span class="c-kw">input</span>  <span class="c-kw">wire</span>       clk, rst_n,
+  <span class="c-kw">input</span>  <span class="c-kw">wire</span>       start,             <span class="c-com">// pulse high for one clock to send 'data'</span>
+  <span class="c-kw">input</span>  <span class="c-kw">wire</span> [<span class="c-num">7</span>:<span class="c-num">0</span>] data,
+  <span class="c-kw">output</span> <span class="c-kw">reg</span>        tx,
+  <span class="c-kw">output</span> <span class="c-kw">reg</span>        busy
+);
+  <span class="c-kw">reg</span> [<span class="c-num">12</span>:<span class="c-num">0</span>] clk_cnt;
+  <span class="c-kw">reg</span> [<span class="c-num">3</span>:<span class="c-num">0</span>]  bit_idx;                  <span class="c-com">// 0 = start bit, 1..8 = data, 9 = stop bit</span>
+  <span class="c-kw">reg</span> [<span class="c-num">9</span>:<span class="c-num">0</span>]  frame;
+
+  <span class="c-kw">always</span> @(<span class="c-kw">posedge</span> clk or <span class="c-kw">negedge</span> rst_n) <span class="c-kw">begin</span>
+    <span class="c-kw">if</span> (!rst_n) <span class="c-kw">begin</span>
+      tx &lt;= <span class="c-num">1</span><span class="c-str">'b1; busy &lt;= 1'</span>b0; clk_cnt &lt;= <span class="c-num">0</span>; bit_idx &lt;= <span class="c-num">0</span>; frame &lt;= <span class="c-num">10</span>'h3FF;
+    <span class="c-kw">end</span> <span class="c-kw">else</span> <span class="c-kw">if</span> (!busy) <span class="c-kw">begin</span>
+      tx &lt;= <span class="c-num">1</span>'b1;                      <span class="c-com">// line idles high</span>
+      <span class="c-kw">if</span> (start) <span class="c-kw">begin</span>
+        frame   &lt;= {<span class="c-num">1</span><span class="c-str">'b1, data, 1'</span>b0}; <span class="c-com">// stop, data, start (LSB of data sent first)</span>
+        busy    &lt;= <span class="c-num">1</span>'b1;
+        clk_cnt &lt;= <span class="c-num">0</span>;
+        bit_idx &lt;= <span class="c-num">0</span>;
+      <span class="c-kw">end</span>
+    <span class="c-kw">end</span> <span class="c-kw">else</span> <span class="c-kw">begin</span>
+      tx &lt;= frame[bit_idx];
+      <span class="c-kw">if</span> (clk_cnt == CLKS_PER_BIT - <span class="c-num">1</span>) <span class="c-kw">begin</span>
+        clk_cnt &lt;= <span class="c-num">0</span>;
+        <span class="c-kw">if</span> (bit_idx == <span class="c-num">9</span>) busy &lt;= <span class="c-num">1</span>'b0;
+        <span class="c-kw">else</span>              bit_idx &lt;= bit_idx + <span class="c-num">1</span>;
+      <span class="c-kw">end</span> <span class="c-kw">else</span> <span class="c-kw">begin</span>
+        clk_cnt &lt;= clk_cnt + <span class="c-num">1</span>;
+      <span class="c-kw">end</span>
+    <span class="c-kw">end</span>
+  <span class="c-kw">end</span>
+<span class="c-kw">endmodule</span></code></pre></div><h3>testbench.sv — sends 'A' and decodes it</h3><div class="code"><div class="code-head"><span>verilog</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c-kw">module</span> tb;
+  localparam CPB = <span class="c-num">4</span>;                  <span class="c-com">// short bits so the simulation is quick</span>
+  <span class="c-kw">reg</span> clk = <span class="c-num">0</span>, rst_n = <span class="c-num">0</span>, start = <span class="c-num">0</span>;
+  <span class="c-kw">reg</span> [<span class="c-num">7</span>:<span class="c-num">0</span>] data;
+  <span class="c-kw">wire</span> tx, busy;
+  <span class="c-kw">reg</span> [<span class="c-num">7</span>:<span class="c-num">0</span>] got;
+  integer k;
+
+  uart_tx #(.CLKS_PER_BIT(CPB)) dut (
+    .clk(clk), .rst_n(rst_n), .start(start), .data(data), .tx(tx), .busy(busy));
+
+  <span class="c-kw">always</span> #<span class="c-num">5</span> clk = ~clk;                <span class="c-com">// 10 time-unit clock period</span>
+
+  <span class="c-kw">initial</span> <span class="c-kw">begin</span>
+    $dumpfile(<span class="c-str">"uart.vcd"</span>);
+    $dumpvars(<span class="c-num">0</span>, tb);
+    #<span class="c-num">20</span> rst_n = <span class="c-num">1</span>;
+    @(<span class="c-kw">negedge</span> clk); data = <span class="c-num">8</span><span class="c-str">'h41; start = 1;   // '</span>A'
+    @(<span class="c-kw">negedge</span> clk); start = <span class="c-num">0</span>;
+
+    @(<span class="c-kw">negedge</span> tx);                     <span class="c-com">// start bit begins</span>
+    #(CPB * <span class="c-num">10</span> / <span class="c-num">2</span>);                   <span class="c-com">// move to the middle of the start bit</span>
+    for (k = <span class="c-num">0</span>; k &lt; <span class="c-num">8</span>; k = k + <span class="c-num">1</span>) <span class="c-kw">begin</span>
+      #(CPB * <span class="c-num">10</span>);                     <span class="c-com">// middle of each data bit</span>
+      got[k] = tx;
+    <span class="c-kw">end</span>
+    #(CPB * <span class="c-num">10</span>);
+    <span class="c-kw">if</span> (tx !== <span class="c-num">1</span>'b1) $display(<span class="c-str">"FAIL: stop bit missing"</span>);
+    <span class="c-kw">if</span> (got === <span class="c-num">8</span>'h41) $display(<span class="c-str">"PASS: received 0x%h"</span>, got);
+    <span class="c-kw">else</span>               $display(<span class="c-str">"FAIL: received 0x%h"</span>, got);
+    #<span class="c-num">100</span> $finish;
+  <span class="c-kw">end</span>
+<span class="c-kw">endmodule</span></code></pre></div>
+    <h2>Troubleshooting</h2><dl class="fixes"><div><dt>Receives the wrong byte</dt><dd>data must be sent LSB first ({stop, data, start}).</dd></div><div><dt>Stop bit missing</dt><dd>check the bit index goes up to 9.</dd></div><div><dt>On hardware, garbage in the terminal</dt><dd>CLKS_PER_BIT must equal clock ÷ baud, and grounds must be shared.</dd></div></dl>
+    <div class="challenge"><span class="eyebrow">Take it further</span><p>Write the matching UART receiver (sample each bit in its middle) and loop the transmitter into it.</p></div>
+    <aside class="callout mistake"><div class="callout-title">Watch out</div><p>Double-check polarity (LEDs, electrolytic capacitors, diodes), connect all grounds together, and read the simulator log for PASS or FAIL before trusting the waveform.</p></aside>
+  </article>
+  <aside class="spec-card">
+    <h4>At a glance</h4>
+    <dl>
+      <div><dt>Category</dt><dd>VLSI</dd></div>
+      <div><dt>Platform</dt><dd>Verilog (EDA Playground or FPGA)</dd></div>
+      <div><dt>Level</dt><dd><span class="diff-meter" title="Medium"><i class="on"></i><i class="on"></i><i class=""></i></span> Medium</dd></div>
+      <div><dt>Time</dt><dd>2–3 hours</dd></div>
+      <div><dt>Cost</dt><dd>Free</dd></div>
+      <div><dt>Code</dt><dd>Verilog</dd></div>
+    </dl>
+    <div class="learn"><span class="eyebrow">You'll learn</span><ul><li>Baud-rate generation from a system clock</li><li>Serialising a frame: start, 8 data bits (LSB first), stop</li><li>Checking a serial output in a testbench</li></ul></div>
+    <div class="learn"><span class="eyebrow">Read first</span><ul class="read-first"><li class=""><a href="../../learn/embedded/protocols/"><span class="chk"></span>Communication: UART, I²C & SPI</a></li><li class=""><a href="../../learn/digital2/counters/"><span class="chk"></span>Counters and shift registers</a></li><li class=""><a href="../../learn/vlsi2/rtl/"><span class="chk"></span>Writing good RTL</a></li></ul></div>
+  </aside>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="about">
+        <p class="f-title">Made by Mathews V Manoj</p>
+        <p class="role">Electronics &amp; Communication Engineering student · Muthoot Institute of Technology and Science (KTU), Kerala</p>
+        <p class="role">Open source under the MIT licence · <a href="https://github.com/MathewsV-Manoj/opencircuit-academy">Source, issues and contributions</a></p>
+      </div>
+      <div class="contact">
+        <p class="f-title">Get in touch</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+        <ul>
+          <li><span>Email</span><a href="mailto:mathewvmanoj8@gmail.com">mathewvmanoj8@gmail.com</a><button class="copy-txt" type="button" data-copy="mathewvmanoj8@gmail.com">Copy</button></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mathews-v-manoj" target="_blank" rel="noopener">in/mathews-v-manoj</a></li>
+        </ul>
+      </div>
+      <nav class="f-links" aria-label="Footer">
+        <p class="f-title">Site</p>
+        <a href="../../learn/">Course</a>
+        <a href="../../projects/">Projects</a>
+        <a href="../../glossary/">Glossary</a>
+        <a href="../../certificate/">Certificate</a>
+        <a href="#" id="reset">Reset my progress</a>
+      </nav>
+    </div>
+    <div class="f-bottom">OpenCircuit Academy · Free and open source · © 2026 Mathews V Manoj</div>
+  </footer>
+
+  <script src="../../assets/js/core.js"></script>
+  <script src="../../assets/js/content/01-basics.js"></script>
+  <script src="../../assets/js/content/02-components.js"></script>
+  <script src="../../assets/js/content/03-circuits.js"></script>
+  <script src="../../assets/js/content/04-semiconductors.js"></script>
+  <script src="../../assets/js/content/05-digital.js"></script>
+  <script src="../../assets/js/content/06-arduino.js"></script>
+  <script src="../../assets/js/content/07-embedded.js"></script>
+  <script src="../../assets/js/content/08-vlsi.js"></script>
+  <script src="../../assets/js/content/09-boards.js"></script>
+  <script src="../../assets/js/content/10-analog.js"></script>
+  <script src="../../assets/js/content/11-digital-systems.js"></script>
+  <script src="../../assets/js/content/12-vlsi2.js"></script>
+  <script src="../../assets/js/content/13-comm.js"></script>
+  <script src="../../assets/js/content/14-dcomm.js"></script>
+  <script src="../../assets/js/content/15-wireless.js"></script>
+  <script src="../../assets/js/content/16-power.js"></script>
+  <script src="../../assets/js/content/17-industry.js"></script>
+  <script src="../../assets/js/content/tracks.js"></script>
+  <script src="../../assets/js/content/tracks-depth.js"></script>
+  <script src="../../assets/js/content/recaps.js"></script>
+  <script src="../../assets/js/content/recaps-more.js"></script>
+  <script src="../../assets/js/content/projects.js"></script>
+  <script src="../../assets/js/content/projects-more.js"></script>
+  <script src="../../assets/js/content/project-depth.js"></script>
+  <script src="../../assets/js/content/practice.js"></script>
+  <script src="../../assets/js/widgets.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>
