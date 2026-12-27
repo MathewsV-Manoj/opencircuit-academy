@@ -159,6 +159,10 @@ The initial codebase, lesson drafts, worked examples and documentation were prod
 - **Collaborative:** welcome constructive contributions and give contributors clear credit.
 - **Safe:** flag hazardous experiments and never encourage unsupervised work with dangerous voltages or stored energy.
 
+## Awards and submissions
+
+The maintainer keeps a date-checked working list of competitions, awards, grants and accelerators that OpenCircuit Academy can be submitted to — what is open now and what opens later — in [docs/submission-opportunities.md](docs/submission-opportunities.md). It is planning material for the project, not learner-facing course content. Deadlines and eligibility rules change, so always re-check the official pages before preparing an entry.
+
 ## Maintainer
 
 Created and maintained by **Mathews V Manoj**, Electronics & Communication Engineering student at Muthoot Institute of Technology and Science, Kerala.
