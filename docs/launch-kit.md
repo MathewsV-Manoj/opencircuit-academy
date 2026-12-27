@@ -18,7 +18,7 @@ On the repo's main page, click the gear icon next to **About**:
 If you rename the repo or move to a custom domain, update `SITE_URL` in `tools/sandbox.mjs`, run `npm run build`, update the links in `README.md` and `docs/launch-kit.md`, and push. The certificate URL, preview image and canonical links are generated from that constant.
 
 ### Analytics and privacy
-The site ships with **no analytics, cookies or third-party trackers**. That is a feature worth mentioning to learners. If you later add privacy-friendly analytics, make it optional and document it in the README; do not add trackers that load without consent.
+The site has **no accounts, cookies, ads or analytics**. The header shows a public visitor count using the free Abacus counter: each browser is counted once from 27 December 2026, repeat visits only read the total, and nothing runs on local previews or in the build. It is a close estimate, not an exact headcount, and there is no data from before that date. See [visitor-counter.md](visitor-counter.md) for the exact behaviour, privacy notes and how to check or remove it. Do not add invasive trackers; if you add privacy-friendly analytics later, keep it optional and document it in the README.
 
 ### Search engines
 1. Go to https://search.google.com/search-console and add the property **URL prefix**: `https://mathewsv-manoj.github.io/opencircuit-academy/`
@@ -45,7 +45,7 @@ Attach a 30–45 second screen recording: the home page, a simulator being used 
 > 🎓 Notes linking every topic to the GATE ECE syllabus
 > 📜 A free certificate at the end
 >
-> No sign-up, no ads, no trackers, completely free and open source. Lessons even work offline once you've opened the site.
+> No sign-up, no ads, no cookies, completely free and open source. Lessons even work offline once you've opened the site.
 >
 > 👉 https://mathewsv-manoj.github.io/opencircuit-academy/
 >

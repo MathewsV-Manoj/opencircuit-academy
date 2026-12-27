@@ -2,7 +2,7 @@
    the first visit. Pages are network-first (so updates show up immediately);
    scripts, styles, simulators and icons are cache-first with a background
    refresh. Bump VERSION when the precache list changes. */
-const VERSION = "oc-v1";
+const VERSION = "oc-v2";
 const PRECACHE = [
   "./",
   "index.html",
@@ -17,6 +17,7 @@ const PRECACHE = [
   "assets/js/core.js",
   "assets/js/widgets.js",
   "assets/js/app.js",
+  "assets/js/traffic.js",
   "assets/js/content/01-basics.js",
   "assets/js/content/02-components.js",
   "assets/js/content/03-circuits.js",

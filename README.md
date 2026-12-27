@@ -134,6 +134,7 @@ There is no `npm install` step. Any static file server works too (for example `p
 - Lesson recaps: `assets/js/content/recaps.js` and `recaps-more.js`
 - Page shell and metadata template: `tools/shell.html`
 - Router, progress, quiz and exam logic: `assets/js/app.js`
+- Public visitor counter (live site only): `assets/js/traffic.js`
 - Site generator and tests: `tools/build.mjs`, `tools/test.mjs`
 
 Lesson and project pages (`learn/`, `projects/`, `track/`, `quiz/`, `glossary/`, `certificate/`, `exam/`, `index.html`, `404.html`, `sitemap.xml`, `robots.txt`) are **generated** by `npm run build`. Edit the source files above, rebuild, and commit the regenerated pages.
@@ -141,8 +142,9 @@ Lesson and project pages (`learn/`, `projects/`, `track/`, `quiz/`, `glossary/`,
 ## Accessibility and privacy
 
 - The core reading experience works without JavaScript: every lesson, project, module overview, branch page and glossary is pre-rendered with real links.
-- There are no accounts, cookies, ads or third-party trackers. Progress lives in `localStorage` on your device.
-- Interactive simulators and quizzes need JavaScript; offline support uses a service worker on HTTPS or localhost.
+- There are no accounts, cookies, ads or analytics. Progress lives in `localStorage` on your device.
+- The live site shows a public visitor count (Abacus) in the header. It counts each browser at most once from 27 December 2026, stores no names, IP addresses or cookies, and does not run on local previews or in the build. Read [docs/visitor-counter.md](docs/visitor-counter.md) for how it works and why it is an estimate, not an exact headcount.
+- Typography is loaded from Google Fonts. Interactive simulators and quizzes need JavaScript; offline support uses a service worker on HTTPS or localhost.
 
 ## AI assistance and transparency
 

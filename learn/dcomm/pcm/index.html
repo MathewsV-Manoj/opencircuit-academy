@@ -52,6 +52,18 @@
       <div id="q-res" class="q-res" role="listbox" hidden></div>
     </div>
     <div class="top-actions">
+      <div class="traffic" id="traffic" data-namespace="opencircuit-academy" data-key="visitors" data-prod-host="mathewsv-manoj.github.io" data-since="27 December 2026" data-state="loading">
+        <button class="traffic-pill" id="traffic-btn" type="button" aria-expanded="false" aria-controls="traffic-panel" title="Visitor count details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>
+          <span class="traffic-label">Visitors</span>
+          <b id="traffic-count">…</b>
+        </button>
+        <div class="traffic-panel" id="traffic-panel" role="region" aria-label="About the visitor counter" hidden>
+          <p class="traffic-title">Visitors since 27 December 2026</p>
+          <p id="traffic-detail" class="traffic-detail">Checking the public counter…</p>
+          <p class="traffic-note">Each browser is counted once, so this is a close estimate — not exact unique people. The site stores no names, IP addresses or cookies; the running total is held by the free public <a href="https://abacus.jasoncameron.dev" target="_blank" rel="noopener">Abacus</a> counter. Visitors before 27 December 2026 were never recorded.</p>
+        </div>
+      </div>
       <button id="search-btn" class="icon-btn search-btn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <a id="ring" class="ring" href="../../../learn/" aria-label="Course progress"><span>0%</span></a>
       <button id="theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
@@ -250,5 +262,6 @@
   <script src="../../../assets/js/content/practice.js"></script>
   <script src="../../../assets/js/widgets.js"></script>
   <script src="../../../assets/js/app.js"></script>
+  <script src="../../../assets/js/traffic.js"></script>
 </body>
 </html>

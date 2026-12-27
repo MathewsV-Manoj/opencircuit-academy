@@ -6,6 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { createSite, ROOT, SITE_URL, BASE_PATH, readShell, scriptList } from "./sandbox.mjs";
 
 const site = createSite();
@@ -335,6 +336,176 @@ test("no stale repository URL, dead analytics, or exposed phone number", () => {
       assert.ok(!text.includes(needle.toLowerCase()), `${path.relative(ROOT, file)} still contains "${needle}"`);
     }
   }
+});
+
+// ---------------------------------------------------------------------------
+// 5. Visitor counter
+// ---------------------------------------------------------------------------
+test("visitor counter markup is generated, precached and transparent", () => {
+  for (const file of ["index.html", "learn/basics/atoms/index.html", "projects/flasher555/index.html", "404.html"]) {
+    const html = read(file);
+    assert.match(html, /id="traffic"/, `traffic counter missing in ${file}`);
+    assert.match(html, /data-namespace="opencircuit-academy"/, `traffic namespace missing in ${file}`);
+    assert.match(html, /data-key="visitors"/, `traffic key missing in ${file}`);
+    assert.match(html, /data-prod-host="mathewsv-manoj\.github\.io"/, `traffic production host missing in ${file}`);
+    assert.match(html, /id="traffic-count"/, `traffic count missing in ${file}`);
+    assert.match(html, /src="[^"]*assets\/js\/traffic\.js"/, `traffic script missing in ${file}`);
+    assert.match(html, /not exact unique people/, `traffic caveat missing in ${file}`);
+    assert.match(html, /before 27 December 2026 were never recorded/, `traffic start-date caveat missing in ${file}`);
+  }
+  const sw = read("sw.js");
+  const block = (sw.match(/const PRECACHE = \[([\s\S]*?)\];/) || [])[1] || "";
+  assert.ok(block.includes('"assets/js/traffic.js"'), "traffic.js should be precached");
+  const doc = read("docs/visitor-counter.md");
+  assert.match(doc, /27 December 2026/);
+  assert.match(doc, /not exact unique people|not an audited unique-user figure/);
+});
+
+function runTraffic(opts = {}) {
+  const {
+    hostname = "mathewsv-manoj.github.io",
+    protocol = "https:",
+    staticBuild = false,
+    seen = false,
+    cached = null,
+    sessionSeen = false,
+    responses = [],
+  } = opts;
+  const code = read("assets/js/traffic.js");
+  const listeners = {};
+  const makeEl = (id, extra = {}) => ({
+    id, hidden: false, textContent: "", title: "", dataset: {}, attrs: {},
+    addEventListener(type, fn) { (listeners[`${id}:${type}`] ||= []).push(fn); },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k]; },
+    focus() {}, contains() { return false; },
+    ...extra,
+  });
+  const box = makeEl("traffic", { dataset: { namespace: "opencircuit-academy", key: "visitors", prodHost: "mathewsv-manoj.github.io", since: "27 December 2026", state: "loading" } });
+  const btn = makeEl("traffic-btn");
+  const countEl = makeEl("traffic-count");
+  const panel = makeEl("traffic-panel", { hidden: true });
+  const detail = makeEl("traffic-detail");
+  const byId = { traffic: box, "traffic-btn": btn, "traffic-count": countEl, "traffic-panel": panel, "traffic-detail": detail };
+
+  const makeStore = (initial) => {
+    const data = { ...initial };
+    return {
+      data,
+      getItem(k) { return k in data ? data[k] : null; },
+      setItem(k, v) { data[k] = String(v); },
+      removeItem(k) { delete data[k]; },
+    };
+  };
+  const ls = makeStore({
+    ...(seen ? { "oc-visitor-seen-v1": "1" } : {}),
+    ...(cached ? { "oc-visitor-last-v1": JSON.stringify(cached) } : {}),
+  });
+  const ss = makeStore(sessionSeen ? { "oc-visitor-seen-v1": "1" } : {});
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    const next = responses.length > 1 ? responses.shift() : responses[0];
+    if (next instanceof Error) throw next;
+    if (typeof next === "function") return next(url);
+    if (next === undefined) throw new Error("network disabled in test");
+    return { ok: (next.status || 200) < 400, status: next.status || 200, json: async () => ({ value: next.value }) };
+  };
+  const doc = {
+    getElementById: (id) => byId[id] || null,
+    addEventListener(type, fn) { (listeners[`doc:${type}`] ||= []).push(fn); },
+  };
+  const sandbox = {
+    console, fetch: fetchImpl, document: doc,
+    location: { hostname, protocol },
+    localStorage: ls, sessionStorage: ss,
+    setTimeout, clearTimeout, Date, JSON, Promise, Number, Math, isFinite, encodeURIComponent,
+    __STATIC_BUILD__: staticBuild,
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(code, sandbox, { filename: "assets/js/traffic.js" });
+  return {
+    box, btn, countEl, panel, detail, calls, ls, ss, listeners,
+    fire(target, type, event = {}) { for (const fn of listeners[`${target}:${type}`] || []) fn(event); },
+  };
+}
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 15));
+
+test("visitor counter never runs in the static build or calls the API from local previews", async () => {
+  const built = runTraffic({ staticBuild: true });
+  assert.equal(built.calls.length, 0);
+  const local = runTraffic({ hostname: "localhost", protocol: "http:" });
+  await settle();
+  assert.equal(local.calls.length, 0, "local previews must never contact the counter");
+  assert.equal(local.box.dataset.state, "local");
+  assert.equal(local.countEl.textContent, "—");
+  assert.match(local.detail.textContent, /active only on the live site/);
+  const fork = runTraffic({ hostname: "someone-else.github.io" });
+  await settle();
+  assert.equal(fork.calls.length, 0, "forks must never contact the counter");
+  assert.equal(fork.box.dataset.state, "local");
+});
+
+test("visitor counter counts a browser once, then only reads the total", async () => {
+  const first = runTraffic({ responses: [{ value: 7 }] });
+  await settle();
+  assert.deepEqual(first.calls, ["https://abacus.jasoncameron.dev/hit/opencircuit-academy/visitors"]);
+  assert.equal(first.box.dataset.state, "live");
+  assert.equal(first.countEl.textContent, "7");
+  assert.equal(first.ls.data["oc-visitor-seen-v1"], "1");
+  assert.equal(JSON.parse(first.ls.data["oc-visitor-last-v1"]).value, 7);
+  assert.match(first.detail.textContent, /counted once, just now/);
+  assert.match(first.btn.title, /7 visitors counted once per browser since 27 December 2026/);
+
+  const repeat = runTraffic({ seen: true, responses: [{ value: 9 }] });
+  await settle();
+  assert.deepEqual(repeat.calls, ["https://abacus.jasoncameron.dev/get/opencircuit-academy/visitors"]);
+  assert.equal(repeat.box.dataset.state, "live");
+  assert.equal(repeat.countEl.textContent, "9");
+  assert.match(repeat.detail.textContent, /already been counted, so this visit did not change the total/);
+
+  // A missing public key (e.g. expired) is recreated by counting this browser again.
+  const expired = runTraffic({ seen: true, responses: [{ status: 404 }, { value: 1 }] });
+  await settle();
+  assert.deepEqual(expired.calls, [
+    "https://abacus.jasoncameron.dev/get/opencircuit-academy/visitors",
+    "https://abacus.jasoncameron.dev/hit/opencircuit-academy/visitors",
+  ]);
+  assert.equal(expired.countEl.textContent, "1");
+  assert.equal(expired.box.dataset.state, "live");
+});
+
+test("visitor counter degrades gracefully offline and its explanation opens and closes", async () => {
+  const offline = runTraffic({ responses: [new Error("offline")] });
+  await settle();
+  assert.equal(offline.box.dataset.state, "offline");
+  assert.equal(offline.countEl.textContent, "—");
+  assert.match(offline.detail.textContent, /Counter unreachable right now/);
+  assert.equal(offline.ls.data["oc-visitor-seen-v1"], undefined, "failed first count must not mark the browser as counted");
+
+  const cached = runTraffic({
+    seen: true,
+    cached: { value: 12, at: Date.UTC(2026, 11, 27) },
+    responses: [{ status: 500 }],
+  });
+  await settle();
+  assert.equal(cached.box.dataset.state, "cached");
+  assert.equal(cached.countEl.textContent, "12");
+  assert.match(cached.detail.textContent, /Showing the last total this browser saw/);
+
+  const ui = runTraffic({ hostname: "localhost", protocol: "http:" });
+  let stopped = false;
+  ui.fire("traffic-btn", "click", { stopPropagation() { stopped = true; } });
+  assert.equal(stopped, true);
+  assert.equal(ui.panel.hidden, false);
+  assert.equal(ui.btn.attrs["aria-expanded"], "true");
+  ui.fire("doc", "click", { target: {} });
+  assert.equal(ui.panel.hidden, true);
+  assert.equal(ui.btn.attrs["aria-expanded"], "false");
+  ui.fire("traffic-btn", "click", { stopPropagation() {} });
+  ui.fire("doc", "keydown", { key: "Escape" });
+  assert.equal(ui.panel.hidden, true);
 });
 
 test("repository tooling is wired up", () => {
